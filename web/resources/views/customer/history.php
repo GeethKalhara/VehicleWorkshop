@@ -50,7 +50,45 @@ $last_service = $repairs[0]['date'] ?? '—';
     </section>
 
     <section class="repair-history-card" aria-label="Repair History List">
-        <h2 class="repair-history-list-heading">Repair History</h2>
+        <div class="repair-history-card-header">
+            <h2 class="repair-history-list-heading">Repair History</h2>
+            <span class="repair-history-visible-count" id="repair-history-visible-count"></span>
+        </div>
+
+        <div class="repair-history-filter-bar" aria-label="Repair history filters">
+            <label class="repair-history-filter-field">
+                <span>Vehicle</span>
+                <select id="repair-history-vehicle-filter">
+                    <option value="">All vehicles</option>
+                    <?php
+                    $vehicle_filters = [];
+foreach ($repairs as $repair) {
+    $key = $repair['license_plate'];
+    $vehicle_filters[$key] = $repair['vehicle_model'] . ' · ' . $repair['license_plate'];
+}
+ksort($vehicle_filters);
+?>
+                    <?php foreach ($vehicle_filters as $plate => $label): ?>
+                        <option value="<?= $escape($plate) ?>"><?= $escape($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+
+            <label class="repair-history-filter-field">
+                <span>From date</span>
+                <input type="date" id="repair-history-date-from">
+            </label>
+
+            <label class="repair-history-filter-field">
+                <span>To date</span>
+                <input type="date" id="repair-history-date-to">
+            </label>
+
+            <button type="button" class="repair-history-reset-btn" id="repair-history-reset-btn">
+                Reset filters
+            </button>
+        </div>
+
         <div class="repair-history-scroll" role="region" aria-label="Repair records" tabindex="0">
             <table class="repair-history-table">
                 <thead>
@@ -70,7 +108,14 @@ $last_service = $repairs[0]['date'] ?? '—';
                         </tr>
                     <?php else: ?>
                         <?php foreach ($repairs as $repair): ?>
-                            <tr>
+                            <?php
+        $date_iso = date('Y-m-d', strtotime((string) $repair['date']));
+                            ?>
+                            <tr
+                                class="repair-history-row"
+                                data-plate="<?= $escape($repair['license_plate']) ?>"
+                                data-date="<?= $escape($date_iso) ?>"
+                            >
                                 <td class="repair-history-date"><?= $escape($repair['date']) ?></td>
                                 <td>
                                     <div class="repair-history-vehicle">
@@ -90,6 +135,9 @@ $last_service = $repairs[0]['date'] ?? '—';
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>
+                    <tr class="repair-history-no-results" id="repair-history-no-results" hidden>
+                        <td colspan="6">No repair records match these filters.</td>
+                    </tr>
                 </tbody>
             </table>
         </div>

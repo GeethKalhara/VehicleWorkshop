@@ -177,12 +177,72 @@ $current_route_label = $current_route === 'history' ? 'Repair History' : ucfirst
                 <!-- Right Actions & Profile -->
                 <div class="topbar-right">
                     <!-- Notification Bell -->
-                    <button type="button" class="topbar-action-btn" aria-label="Notifications">
-                        <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                        </svg>
-                        <span class="notification-badge"></span>
-                    </button>
+                    <div class="notification-menu-wrap">
+                        <button type="button" id="notification-trigger" class="topbar-action-btn" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false">
+                            <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                            </svg>
+                            <span class="notification-badge" id="notification-badge" aria-label="3 unread notifications"></span>
+                        </button>
+
+                        <section id="notification-panel" class="notification-panel" role="dialog" aria-label="Notifications" hidden>
+                            <header class="notification-panel-header">
+                                <div>
+                                    <span class="notification-panel-eyebrow">UPDATES</span>
+                                    <h2>Notifications</h2>
+                                </div>
+                                <button type="button" id="notification-mark-all" class="notification-mark-all">Mark all read</button>
+                            </header>
+
+                            <div class="notification-list">
+                                <button type="button" class="notification-item is-unread" data-notification-link="/customer/history">
+                                    <span class="notification-icon notification-icon-success">
+                                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </span>
+                                    <span class="notification-content">
+                                        <span class="notification-title">Repair completed</span>
+                                        <span class="notification-text">Your diagnostic service for WP CAB-7892 has been completed.</span>
+                                        <span class="notification-time">10 minutes ago</span>
+                                    </span>
+                                    <span class="notification-unread-dot" aria-label="Unread"></span>
+                                </button>
+
+                                <button type="button" class="notification-item is-unread" data-notification-link="/customer/appointments">
+                                    <span class="notification-icon notification-icon-info">
+                                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </span>
+                                    <span class="notification-content">
+                                        <span class="notification-title">Appointment confirmed</span>
+                                        <span class="notification-text">Your full service appointment is scheduled for Oct 12.</span>
+                                        <span class="notification-time">Yesterday</span>
+                                    </span>
+                                    <span class="notification-unread-dot" aria-label="Unread"></span>
+                                </button>
+
+                                <button type="button" class="notification-item is-unread" data-notification-link="/customer/invoices">
+                                    <span class="notification-icon notification-icon-warning">
+                                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                                        </svg>
+                                    </span>
+                                    <span class="notification-content">
+                                        <span class="notification-title">Invoice ready</span>
+                                        <span class="notification-text">Invoice INV-2026-0041 is ready to view.</span>
+                                        <span class="notification-time">2 days ago</span>
+                                    </span>
+                                    <span class="notification-unread-dot" aria-label="Unread"></span>
+                                </button>
+                            </div>
+
+                            <footer class="notification-panel-footer">
+                                <a href="/customer/overview">View overview</a>
+                            </footer>
+                        </section>
+                    </div>
 
                     <!-- User Profile Chip -->
                     <div class="topbar-user-chip">

@@ -371,6 +371,10 @@
    color: #0f172a;
 }
 
+.notification-menu-wrap {
+   position: relative;
+}
+
 .notification-badge {
    position: absolute;
    top: 0.375rem;
@@ -380,6 +384,157 @@
    border-radius: 9999px;
    background-color: #f97316;
    border: 1.5px solid #ffffff;
+}
+
+.notification-badge.is-read {
+   display: none;
+}
+
+.notification-panel {
+   position: absolute;
+   top: calc(100% + 0.625rem);
+   right: 0;
+   z-index: 70;
+   width: min(24rem, calc(100vw - 2rem));
+   overflow: hidden;
+   border: 1px solid #e2e8f0;
+   border-radius: 0.75rem;
+   background: #ffffff;
+   box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.notification-panel-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 1rem;
+   padding: 1rem 1.125rem 0.875rem;
+   border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-panel-header h2 {
+   margin-top: 0.125rem;
+   color: #0f172a;
+   font-size: 1rem;
+   line-height: 1.2;
+}
+
+.notification-panel-eyebrow {
+   color: #ea580c;
+   font-size: 0.625rem;
+   font-weight: 800;
+   letter-spacing: 0.08em;
+}
+
+.notification-mark-all {
+   color: #c2410c;
+   font-size: 0.75rem;
+   font-weight: 700;
+}
+
+.notification-mark-all:hover {
+   color: #9a3412;
+}
+
+.notification-mark-all:disabled {
+   color: #94a3b8;
+   cursor: default;
+}
+
+.notification-list {
+   max-height: 26rem;
+   overflow-y: auto;
+}
+
+.notification-item {
+   position: relative;
+   display: grid;
+   grid-template-columns: 2.5rem minmax(0, 1fr) 0.5rem;
+   width: 100%;
+   align-items: start;
+   gap: 0.75rem;
+   padding: 0.875rem 1.125rem;
+   border-bottom: 1px solid #f1f5f9;
+   background: #ffffff;
+   text-align: left;
+}
+
+.notification-item:hover {
+   background: #fffaf6;
+}
+
+.notification-item.is-unread {
+   background: #fffdfb;
+}
+
+.notification-icon {
+   display: inline-grid;
+   width: 2.5rem;
+   height: 2.5rem;
+   place-items: center;
+   border-radius: 0.625rem;
+}
+
+.notification-icon-success {
+   background: #ecfdf5;
+   color: #059669;
+}
+
+.notification-icon-info {
+   background: #eff6ff;
+   color: #2563eb;
+}
+
+.notification-icon-warning {
+   background: #fff7ed;
+   color: #ea580c;
+}
+
+.notification-content {
+   display: flex;
+   min-width: 0;
+   flex-direction: column;
+   gap: 0.1875rem;
+}
+
+.notification-title {
+   color: #0f172a;
+   font-size: 0.8125rem;
+   font-weight: 700;
+}
+
+.notification-text {
+   color: #64748b;
+   font-size: 0.75rem;
+   line-height: 1.45;
+}
+
+.notification-time {
+   color: #94a3b8;
+   font-size: 0.6875rem;
+}
+
+.notification-unread-dot {
+   width: 0.4375rem;
+   height: 0.4375rem;
+   margin-top: 0.375rem;
+   border-radius: 50%;
+   background: #f97316;
+}
+
+.notification-item:not(.is-unread) .notification-unread-dot {
+   display: none;
+}
+
+.notification-panel-footer {
+   padding: 0.75rem 1.125rem;
+   text-align: center;
+}
+
+.notification-panel-footer a {
+   color: #c2410c;
+   font-size: 0.75rem;
+   font-weight: 700;
 }
 
 .topbar-user-chip {
@@ -513,10 +668,109 @@
    max-width: 1400px;
    margin: 0 auto;
    padding: clamp(1rem, 3vw, 2rem);
+   background:
+      linear-gradient(135deg, rgba(249, 115, 22, 0.045) 0%, rgba(255, 247, 237, 0.18) 18%, transparent 42%),
+      linear-gradient(315deg, rgba(234, 88, 12, 0.035) 0%, rgba(255, 251, 235, 0.14) 16%, transparent 38%),
+      linear-gradient(180deg, #fbfcff 0%, #f8fafc 100%);
+   background-attachment: fixed;
 }
 
-.portal-content-body > * {
+.portal-content-body>* {
    min-width: 0;
+}
+
+/* Approved customer portal visual direction: warm orange page headers */
+.appointments-page-header,
+.invoices-page-header,
+.repair-history-header,
+.profile-page-header,
+.booking-page-header,
+.vehicles-page-header {
+   position: relative;
+   isolation: isolate;
+   overflow: hidden;
+   min-height: 8.75rem;
+   align-items: center;
+   padding: 1.5rem 1.75rem;
+   border: 1px solid rgba(194, 65, 12, 0.12);
+   border-radius: var(--radius-xl);
+   background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 38%),
+      linear-gradient(115deg, #f97316 0%, #fb923c 62%, #fdba74 100%);
+   box-shadow: 0 12px 30px rgba(249, 115, 22, 0.16);
+}
+
+.appointments-page-header::before,
+.invoices-page-header::before,
+.repair-history-header::before,
+.profile-page-header::before,
+.booking-page-header::before,
+.vehicles-page-header::before {
+   content: '';
+   position: absolute;
+   z-index: -1;
+   right: 11%;
+   bottom: -5.75rem;
+   width: 9.5rem;
+   height: 9.5rem;
+   border: 1.25rem solid rgba(255, 255, 255, 0.10);
+   border-radius: 50%;
+   pointer-events: none;
+}
+
+.appointments-page-header .dashboard-heading,
+.invoices-page-header .dashboard-heading,
+.repair-history-header .dashboard-heading,
+.profile-page-header .dashboard-heading,
+.booking-page-header .dashboard-heading,
+.vehicles-page-header .dashboard-heading {
+   position: relative;
+   z-index: 1;
+   color: #ffffff;
+}
+
+.appointments-page-header .dashboard-subheading,
+.invoices-page-header .dashboard-subheading,
+.repair-history-header .dashboard-subheading,
+.profile-page-header .dashboard-subheading,
+.booking-page-header .dashboard-subheading,
+.vehicles-page-header .dashboard-subheading {
+   position: relative;
+   z-index: 1;
+   color: rgba(255, 255, 255, 0.86);
+}
+
+.appointments-page-header .btn-book-appointment,
+.invoices-page-header .btn-export,
+.profile-card .btn-primary,
+.booking-page-header .booking-back-link {
+   position: relative;
+   z-index: 1;
+}
+
+.appointments-page-header .btn-book-appointment,
+.invoices-page-header .btn-export,
+.profile-card .btn-primary {
+   border: 1px solid rgba(255, 255, 255, 0.74);
+   background: #ffffff;
+   color: #c2410c;
+   box-shadow: 0 8px 20px rgba(124, 45, 18, 0.16);
+}
+
+.appointments-page-header .btn-book-appointment:hover,
+.invoices-page-header .btn-export:hover,
+.profile-card .btn-primary:hover {
+   background: #fff7ed;
+   color: #9a3412;
+}
+
+.appointments-table-card,
+.invoices-table-card,
+.repair-history-card,
+.profile-card,
+.booking-card,
+.vehicle-card {
+   border-color: #fed7aa;
 }
 
 /* ==========================================================================

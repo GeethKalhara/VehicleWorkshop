@@ -214,6 +214,13 @@ $serviced_this_year = $stats['serviced_this_year'] ?? $completed_count;
                                 class="appointment-row"
                                 data-tab-category="<?= $tab_category ?>"
                                 data-search="<?= strtolower($escape($apt['vehicle_model'] . ' ' . $apt['license_plate'] . ' ' . $apt['service_type'])) ?>"
+                                data-date="<?= $escape($apt['date']) ?>"
+                                data-time="<?= $escape($apt['time']) ?>"
+                                data-vehicle="<?= $escape($apt['vehicle_model']) ?>"
+                                data-plate="<?= $escape($apt['license_plate']) ?>"
+                                data-service="<?= $escape($apt['service_type']) ?>"
+                                data-status="<?= $escape($apt['status']) ?>"
+                                data-notes="<?= $escape($apt['notes'] ?? 'No additional notes added.') ?>"
                             >
                                 <!-- DATE & TIME -->
                                 <td class="td-datetime">
@@ -258,13 +265,22 @@ $serviced_this_year = $stats['serviced_this_year'] ?? $completed_count;
 
                                 <!-- ACTION -->
                                 <td class="td-action">
-                                    <button type="button" class="vehicle-kebab-btn" aria-label="Appointment actions">
-                                        <svg fill="currentColor" viewBox="0 0 24 24" width="18" height="18">
-                                            <circle cx="12" cy="5" r="1.75" />
-                                            <circle cx="12" cy="12" r="1.75" />
-                                            <circle cx="12" cy="19" r="1.75" />
-                                        </svg>
-                                    </button>
+                                    <div class="appointment-action-wrap">
+                                        <button type="button" class="vehicle-kebab-btn appointment-action-trigger" aria-label="Appointment actions" aria-haspopup="menu">
+                                            <svg fill="currentColor" viewBox="0 0 24 24" width="18" height="18">
+                                                <circle cx="12" cy="5" r="1.75" />
+                                                <circle cx="12" cy="12" r="1.75" />
+                                                <circle cx="12" cy="19" r="1.75" />
+                                            </svg>
+                                        </button>
+                                        <div class="appointment-action-menu" role="menu" hidden>
+                                            <button type="button" role="menuitem" data-appointment-action="details">View details</button>
+                                            <?php if (in_array($apt['status'], ['Upcoming', 'Confirmed'], true)): ?>
+                                                <button type="button" role="menuitem" data-appointment-action="reschedule">Reschedule</button>
+                                                <button type="button" role="menuitem" class="danger" data-appointment-action="cancel">Cancel appointment</button>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -301,5 +317,94 @@ $serviced_this_year = $stats['serviced_this_year'] ?? $completed_count;
             <span>Contact Workshop</span>
         </a>
     </section>
+
+    <dialog class="appointment-dialog appointment-details-dialog" id="appointment-details-dialog" aria-labelledby="appointment-details-title">
+        <div class="appointment-dialog-header">
+            <div>
+                <span class="appointment-dialog-eyebrow">APPOINTMENT DETAILS</span>
+                <h2 id="appointment-details-title">Appointment information</h2>
+            </div>
+            <button type="button" class="appointment-dialog-close" data-dialog-close="appointment-details-dialog" aria-label="Close details">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
+        <dl class="appointment-details-list">
+            <div><dt>Date</dt><dd id="appointment-detail-date"></dd></div>
+            <div><dt>Time</dt><dd id="appointment-detail-time"></dd></div>
+            <div><dt>Vehicle</dt><dd id="appointment-detail-vehicle"></dd></div>
+            <div><dt>License plate</dt><dd id="appointment-detail-plate"></dd></div>
+            <div><dt>Service</dt><dd id="appointment-detail-service"></dd></div>
+            <div><dt>Status</dt><dd id="appointment-detail-status"></dd></div>
+            <div class="appointment-details-notes"><dt>Notes</dt><dd id="appointment-detail-notes"></dd></div>
+        </dl>
+        <div class="appointment-dialog-actions appointment-details-actions">
+            <button type="button" class="appointment-btn-primary" data-dialog-close="appointment-details-dialog">Close details</button>
+        </div>
+    </dialog>
+
+    <dialog class="appointment-dialog appointment-reschedule-dialog" id="appointment-reschedule-dialog" aria-labelledby="appointment-reschedule-title">
+        <form id="appointment-reschedule-form">
+            <div class="appointment-dialog-header">
+                <div>
+                    <span class="appointment-dialog-eyebrow">RESCHEDULE APPOINTMENT</span>
+                    <h2 id="appointment-reschedule-title">Choose a new date and time</h2>
+                </div>
+                <button type="button" class="appointment-dialog-close" data-dialog-close="appointment-reschedule-dialog" aria-label="Close reschedule dialog">
+                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="appointment-dialog-body">
+                <label class="appointment-field">
+                    <span>New date</span>
+                    <input type="date" id="appointment-reschedule-date" required>
+                </label>
+                <label class="appointment-field">
+                    <span>New time</span>
+                    <select id="appointment-reschedule-time" required>
+                        <option value="">Select a time</option>
+                        <option>08:30 AM</option>
+                        <option>09:30 AM</option>
+                        <option>10:30 AM</option>
+                        <option>11:30 AM</option>
+                        <option>01:30 PM</option>
+                        <option>02:30 PM</option>
+                        <option>03:30 PM</option>
+                    </select>
+                </label>
+            </div>
+            <div class="appointment-dialog-actions">
+                <button type="button" class="appointment-btn-secondary" data-dialog-close="appointment-reschedule-dialog">Cancel</button>
+                <button type="submit" class="appointment-btn-primary">Confirm reschedule</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="appointment-dialog appointment-cancel-dialog" id="appointment-cancel-dialog" aria-labelledby="appointment-cancel-title">
+        <div class="appointment-dialog-header appointment-cancel-header">
+            <div class="appointment-cancel-icon" aria-hidden="true">
+                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.8L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.8a2 2 0 00-3.4 0z" />
+                </svg>
+            </div>
+            <button type="button" class="appointment-dialog-close" data-dialog-close="appointment-cancel-dialog" aria-label="Close cancellation dialog">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+        </div>
+        <div class="appointment-cancel-content">
+            <span class="appointment-dialog-eyebrow appointment-dialog-eyebrow-danger">CANCEL APPOINTMENT</span>
+            <h2 id="appointment-cancel-title">Are you sure you want to cancel?</h2>
+            <p id="appointment-cancel-summary">This appointment will be cancelled.</p>
+        </div>
+        <div class="appointment-dialog-actions appointment-cancel-actions">
+            <button type="button" class="appointment-btn-secondary" data-dialog-close="appointment-cancel-dialog">Keep appointment</button>
+            <button type="button" class="appointment-btn-danger" id="appointment-confirm-cancel">Yes, cancel appointment</button>
+        </div>
+    </dialog>
 
 </div>

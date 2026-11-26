@@ -7,7 +7,7 @@
 .dashboard-wrapper {
    display: flex;
    flex-direction: column;
-   gap: 1.75rem;
+   gap: 1.25rem;
    width: 100%;
    min-width: 0;
 }
@@ -32,6 +32,44 @@
    }
 }
 
+.dashboard-header {
+   position: relative;
+   isolation: isolate;
+   overflow: hidden;
+   min-height: 8.75rem;
+   padding: 1.5rem 1.75rem;
+   border: 1px solid rgba(194, 65, 12, 0.12);
+   border-radius: var(--radius-xl);
+   background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 38%),
+      linear-gradient(115deg, #f97316 0%, #fb923c 62%, #fdba74 100%);
+   box-shadow: 0 12px 30px rgba(249, 115, 22, 0.16);
+}
+
+.dashboard-header::before,
+.dashboard-header::after {
+   content: '';
+   position: absolute;
+   z-index: -1;
+   border: 1.25rem solid rgba(255, 255, 255, 0.10);
+   border-radius: 50%;
+   pointer-events: none;
+}
+
+.dashboard-header::before {
+   width: 9.5rem;
+   height: 9.5rem;
+   right: 11%;
+   bottom: -5.75rem;
+}
+
+.dashboard-header::after {
+   width: 5.25rem;
+   height: 5.25rem;
+   right: -2.25rem;
+   top: -2.25rem;
+}
+
 .dashboard-title-group {
    display: flex;
    flex-direction: column;
@@ -41,9 +79,11 @@
 }
 
 .dashboard-heading {
+   position: relative;
+   z-index: 1;
    font-size: 1.625rem;
    font-weight: 800;
-   color: #0f172a;
+   color: #ffffff;
    letter-spacing: -0.025em;
    line-height: 1.2;
 }
@@ -55,23 +95,27 @@
 }
 
 .dashboard-subheading {
+   position: relative;
+   z-index: 1;
    font-size: 0.875rem;
-   color: #64748b;
+   color: rgba(255, 255, 255, 0.86);
    line-height: 1.4;
 }
 
 /* Primary CTA Action Button */
 .btn-book-service {
+   position: relative;
+   z-index: 1;
    display: inline-flex;
    align-items: center;
    gap: 0.5rem;
-   background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
-   color: #ffffff;
-   font-weight: 600;
+   background: #ffffff;
+   color: #c2410c;
+   font-weight: 700;
    font-size: 0.875rem;
-   padding: 0.625rem 1.25rem;
+   padding: 0.6875rem 1.25rem;
    border-radius: var(--radius-md);
-   box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3);
+   box-shadow: 0 8px 20px rgba(124, 45, 18, 0.16);
    text-decoration: none;
    border: none;
    cursor: pointer;
@@ -80,8 +124,9 @@
 }
 
 .btn-book-service:hover {
-   background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-   box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4);
+   background: #fff7ed;
+   color: #9a3412;
+   box-shadow: 0 10px 24px rgba(124, 45, 18, 0.22);
    transform: translateY(-1px);
 }
 
@@ -113,6 +158,7 @@
 }
 
 .stat-card {
+   min-height: 8.25rem;
    background-color: #ffffff;
    border: 1px solid #e2e8f0;
    border-radius: var(--radius-xl);
