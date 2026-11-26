@@ -11,6 +11,16 @@
  * @var \Closure(string|false|null $href, bool ...$flags): string $renderScript
  * @var string|null $active_route
  * @var array{first_name?: string, last_name?: string, mobile?: string}|null $user
+ * @var list<array{
+ *     id: int,
+ *     title: string,
+ *     message: string,
+ *     type: 'success'|'info'|'warning',
+ *     link: string,
+ *     time_ago: string,
+ *     is_read: bool,
+ *     created_at?: string
+ * }>|null $notifications
  */
 
 $__filename__ = 'layouts/' . basename(__FILE__, '.php');
@@ -18,6 +28,50 @@ $user_name = isset($user['first_name']) ? htmlspecialchars($user['first_name']) 
 $user_role = 'Client';
 $current_route = $active_route ?? 'overview';
 $current_route_label = $current_route === 'history' ? 'Repair History' : ucfirst($current_route);
+
+$notifications = $notifications ?? [
+    [
+        'id'       => 1,
+        'title'    => 'Repair completed',
+        'message'  => 'Your diagnostic service for WP CAB-7892 has been completed.',
+        'type'     => 'success',
+        'link'     => '/customer/history',
+        'time_ago' => '10 minutes ago',
+        'is_read'  => false,
+    ],
+    [
+        'id'       => 2,
+        'title'    => 'Appointment confirmed',
+        'message'  => 'Your full service appointment is scheduled for Oct 12.',
+        'type'     => 'info',
+        'link'     => '/customer/appointments',
+        'time_ago' => 'Yesterday',
+        'is_read'  => false,
+    ],
+    [
+        'id'       => 3,
+        'title'    => 'Invoice ready',
+        'message'  => 'Invoice INV-2026-0041 is ready to view and pay.',
+        'type'     => 'warning',
+        'link'     => '/customer/invoices',
+        'time_ago' => '2 days ago',
+        'is_read'  => false,
+    ],
+    [
+        'id'       => 4,
+        'title'    => 'Vehicle received in bay',
+        'message'  => 'Vehicle WP CBA-4321 checked into Bay 2 for inspection.',
+        'type'     => 'info',
+        'link'     => '/customer/overview',
+        'time_ago' => '3 days ago',
+        'is_read'  => true,
+    ],
+];
+
+$unread_count = count(array_filter(
+    $notifications,
+    static fn (array $n): bool => empty($n['is_read'])
+));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -177,69 +231,99 @@ $current_route_label = $current_route === 'history' ? 'Repair History' : ucfirst
                 <!-- Right Actions & Profile -->
                 <div class="topbar-right">
                     <!-- Notification Bell -->
-                    <div class="notification-menu-wrap">
-                        <button type="button" id="notification-trigger" class="topbar-action-btn" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false">
+                    <div class="notification-menu-wrap" id="notification-menu-wrap">
+                        <button
+                            type="button"
+                            id="notification-trigger"
+                            class="topbar-action-btn"
+                            aria-label="Notifications"
+                            aria-haspopup="dialog"
+                            aria-expanded="false"
+                            aria-controls="notification-panel"
+                        >
                             <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                             </svg>
-                            <span class="notification-badge" id="notification-badge" aria-label="3 unread notifications"></span>
+                            <span
+                                class="notification-badge<?= $unread_count === 0 ? ' is-read' : '' ?>"
+                                id="notification-badge"
+                                aria-label="<?= $unread_count ?> unread notifications"
+                            ><?= $unread_count > 0 ? (string) $unread_count : '' ?></span>
                         </button>
 
-                        <section id="notification-panel" class="notification-panel" role="dialog" aria-label="Notifications" hidden>
+                        <section
+                            id="notification-panel"
+                            class="notification-panel"
+                            role="dialog"
+                            aria-label="Notifications"
+                            aria-modal="false"
+                            tabindex="-1"
+                            hidden
+                        >
                             <header class="notification-panel-header">
-                                <div>
+                                <div class="notification-header-text">
                                     <span class="notification-panel-eyebrow">UPDATES</span>
                                     <h2>Notifications</h2>
                                 </div>
-                                <button type="button" id="notification-mark-all" class="notification-mark-all">Mark all read</button>
+                                <div class="notification-header-actions">
+                                    <span class="notification-count-pill" id="notification-unread-pill" <?= $unread_count === 0 ? 'hidden' : '' ?>>
+                                        <span id="notification-unread-count"><?= $unread_count ?></span> new
+                                    </span>
+                                    <button
+                                        type="button"
+                                        id="notification-mark-all"
+                                        class="notification-mark-all"
+                                        title="Mark all notifications as read"
+                                        <?= $unread_count === 0 ? 'disabled' : '' ?>
+                                    >Mark all read</button>
+                                </div>
                             </header>
 
-                            <div class="notification-list">
-                                <button type="button" class="notification-item is-unread" data-notification-link="/customer/history">
-                                    <span class="notification-icon notification-icon-success">
-                                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            <div class="notification-list" id="notification-list" role="feed" aria-busy="false">
+                                <?php if (empty($notifications)): ?>
+                                    <div class="notification-empty" id="notification-empty">
+                                        <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                                         </svg>
-                                    </span>
-                                    <span class="notification-content">
-                                        <span class="notification-title">Repair completed</span>
-                                        <span class="notification-text">Your diagnostic service for WP CAB-7892 has been completed.</span>
-                                        <span class="notification-time">10 minutes ago</span>
-                                    </span>
-                                    <span class="notification-unread-dot" aria-label="Unread"></span>
-                                </button>
-
-                                <button type="button" class="notification-item is-unread" data-notification-link="/customer/appointments">
-                                    <span class="notification-icon notification-icon-info">
-                                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg>
-                                    </span>
-                                    <span class="notification-content">
-                                        <span class="notification-title">Appointment confirmed</span>
-                                        <span class="notification-text">Your full service appointment is scheduled for Oct 12.</span>
-                                        <span class="notification-time">Yesterday</span>
-                                    </span>
-                                    <span class="notification-unread-dot" aria-label="Unread"></span>
-                                </button>
-
-                                <button type="button" class="notification-item is-unread" data-notification-link="/customer/invoices">
-                                    <span class="notification-icon notification-icon-warning">
-                                        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
-                                        </svg>
-                                    </span>
-                                    <span class="notification-content">
-                                        <span class="notification-title">Invoice ready</span>
-                                        <span class="notification-text">Invoice INV-2026-0041 is ready to view.</span>
-                                        <span class="notification-time">2 days ago</span>
-                                    </span>
-                                    <span class="notification-unread-dot" aria-label="Unread"></span>
-                                </button>
+                                        <p class="notification-empty-title">All caught up!</p>
+                                        <p class="notification-empty-desc">No notifications right now.</p>
+                                    </div>
+                                <?php else: ?>
+                                    <?php foreach ($notifications as $notification): ?>
+                                        <button
+                                            type="button"
+                                            class="notification-item<?= empty($notification['is_read']) ? ' is-unread' : '' ?>"
+                                            data-notification-id="<?= (int) $notification['id'] ?>"
+                                            data-notification-link="<?= htmlspecialchars($notification['link']) ?>"
+                                        >
+                                            <span class="notification-icon notification-icon-<?= htmlspecialchars($notification['type']) ?>">
+                                                <?php if ($notification['type'] === 'success'): ?>
+                                                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                                    </svg>
+                                                <?php elseif ($notification['type'] === 'warning'): ?>
+                                                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                                                    </svg>
+                                                <?php else: ?>
+                                                    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                    </svg>
+                                                <?php endif; ?>
+                                            </span>
+                                            <span class="notification-content">
+                                                <span class="notification-title"><?= htmlspecialchars($notification['title']) ?></span>
+                                                <span class="notification-text"><?= htmlspecialchars($notification['message']) ?></span>
+                                                <span class="notification-time"><?= htmlspecialchars($notification['time_ago']) ?></span>
+                                            </span>
+                                            <span class="notification-unread-dot" aria-label="Unread"></span>
+                                        </button>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
                             </div>
 
                             <footer class="notification-panel-footer">
-                                <a href="/customer/overview">View overview</a>
+                                <a href="/customer/overview">View overview activity</a>
                             </footer>
                         </section>
                     </div>
@@ -273,7 +357,7 @@ $current_route_label = $current_route === 'history' ? 'Repair History' : ucfirst
                     <!-- Log Out Form with CSRF Protection -->
                     <form method="POST" action="/customer/logout" id="customer-logout-form">
                         <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf) ?>">
-                        <button type="submit" class="subnav-logout-btn" title="Sign out of your account">
+                        <button type="button" class="subnav-logout-btn" id="logout-trigger-btn" title="Sign out of your account" aria-haspopup="dialog">
                             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                             </svg>
@@ -292,5 +376,48 @@ $current_route_label = $current_route === 'history' ? 'Repair History' : ucfirst
 
         </div>
     </div>
+
+    <!-- ======================================================== -->
+    <!-- LOGOUT CONFIRMATION MODAL                                -->
+    <!-- ======================================================== -->
+    <dialog
+        id="logout-confirm-dialog"
+        class="logout-confirm-dialog"
+        aria-labelledby="logout-confirm-title"
+        aria-describedby="logout-confirm-desc"
+    >
+        <div class="logout-dialog-body">
+            <button type="button" class="logout-dialog-close" id="logout-close-btn" aria-label="Close confirmation dialog">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="logout-icon-wrapper">
+                <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+            </div>
+
+            <div class="logout-dialog-content">
+                <h2 id="logout-confirm-title" class="logout-dialog-title">Sign Out of AutoCare?</h2>
+                <p id="logout-confirm-desc" class="logout-dialog-desc">
+                    Are you sure you want to end your session? You will need to sign in again to access your vehicles and appointments.
+                </p>
+            </div>
+
+            <div class="logout-dialog-actions">
+                <button type="button" class="btn-logout-cancel" id="logout-cancel-btn">
+                    Stay Logged In
+                </button>
+                <button type="button" class="btn-logout-confirm" id="logout-confirm-btn">
+                    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span>Yes, Sign Out</span>
+                </button>
+            </div>
+        </div>
+    </dialog>
 </body>
 </html>

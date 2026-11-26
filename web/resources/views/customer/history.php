@@ -108,8 +108,12 @@ ksort($vehicle_filters);
                         </tr>
                     <?php else: ?>
                         <?php foreach ($repairs as $repair): ?>
-                            <?php
-        $date_iso = date('Y-m-d', strtotime((string) $repair['date']));
+                           <?php
+                                try {
+                                    $date_iso = (new DateTimeImmutable((string) $repair['date']))->format('Y-m-d');
+                                } catch (Exception) {
+                                    $date_iso = '';
+                                }
                             ?>
                             <tr
                                 class="repair-history-row"

@@ -39,6 +39,62 @@ return [
 
     [
         'method'     => HttpMethods::GET,
+        'path'       => '/customer/forgot-password',
+        'controller' => ['class' => CustomerAuthController::class, 'method' => 'forgotPasswordPage'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::POST,
+        'path'       => '/customer/forgot-password',
+        'controller' => ['class' => CustomerAuthController::class, 'method' => 'sendOtp'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::GET,
+        'path'       => '/customer/verify-otp',
+        'controller' => ['class' => CustomerAuthController::class, 'method' => 'verifyOtpPage'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::POST,
+        'path'       => '/customer/verify-otp',
+        'controller' => ['class' => CustomerAuthController::class, 'method' => 'verifyOtp'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::POST,
+        'path'       => '/customer/resend-otp',
+        'controller' => ['class' => CustomerAuthController::class, 'method' => 'resendOtp'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::GET,
+        'path'       => '/customer/reset-password',
+        'controller' => ['class' => CustomerAuthController::class, 'method' => 'resetPasswordPage'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::POST,
+        'path'       => '/customer/reset-password',
+        'controller' => ['class' => CustomerAuthController::class, 'method' => 'resetPassword'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::GET,
         'path'       => '/customer/overview',
         'controller' => ['class' => CustomerDashboardController::class, 'method' => 'overviewPage'],
         'middleware' => [],
@@ -113,6 +169,22 @@ return [
         'method'     => HttpMethods::GET,
         'path'       => '/customer/profile',
         'controller' => ['class' => CustomerDashboardController::class, 'method' => 'profilePage'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::GET,
+        'path'       => '/customer/api/notifications',
+        'controller' => ['class' => CustomerDashboardController::class, 'method' => 'notificationsApi'],
+        'middleware' => [],
+        'context'    => [],
+    ],
+
+    [
+        'method'     => HttpMethods::POST,
+        'path'       => '/customer/api/notifications/mark-read',
+        'controller' => ['class' => CustomerDashboardController::class, 'method' => 'markNotificationsReadApi'],
         'middleware' => [],
         'context'    => [],
     ],

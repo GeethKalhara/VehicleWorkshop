@@ -45,6 +45,16 @@ use Vwork\Web\Http\Response\Response;
  *     payment_reference?: string,
  *     notes?: string
  * }
+ * @phpstan-type CustomerNotification array{
+ *     id: int,
+ *     title: string,
+ *     message: string,
+ *     type: 'success'|'info'|'warning',
+ *     link: string,
+ *     time_ago: string,
+ *     is_read: bool,
+ *     created_at: string
+ * }
  */
 final readonly class CustomerDashboardController extends ControllerBase
 {
@@ -789,5 +799,90 @@ final readonly class CustomerDashboardController extends ControllerBase
         }
 
         return null;
+    }
+
+    /**
+     * API: Returns customer notifications list and unread count in JSON.
+     *
+     * @param StringMap $attr
+     */
+    #[ControllerAction]
+    public function notificationsApi(Request $req, array $attr): Response
+    {
+        $notifications = $this->getMockNotifications();
+        $unreadCount = count(array_filter(
+            $notifications,
+            static fn (array $n): bool => !$n['is_read']
+        ));
+
+        return Response::single()->json([
+            'success'      => true,
+            'unread_count' => $unreadCount,
+            'notifications' => $notifications,
+        ]);
+    }
+
+    /**
+     * API: Marks customer notifications as read.
+     *
+     * @param StringMap $attr
+     */
+    #[ControllerAction]
+    public function markNotificationsReadApi(Request $req, array $attr): Response
+    {
+        return Response::single()->json([
+            'success'      => true,
+            'unread_count' => 0,
+            'message'      => 'Notifications marked as read.',
+        ]);
+    }
+
+    /**
+     * @return list<CustomerNotification>
+     */
+    private function getMockNotifications(): array
+    {
+        return [
+            [
+                'id'         => 1,
+                'title'      => 'Repair completed',
+                'message'    => 'Your diagnostic service for WP CAB-7892 has been completed.',
+                'type'       => 'success',
+                'link'       => '/customer/history',
+                'time_ago'   => '10 minutes ago',
+                'is_read'    => false,
+                'created_at' => '2026-11-26 10:45:00',
+            ],
+            [
+                'id'         => 2,
+                'title'      => 'Appointment confirmed',
+                'message'    => 'Your full service appointment is scheduled for Oct 12.',
+                'type'       => 'info',
+                'link'       => '/customer/appointments',
+                'time_ago'   => 'Yesterday',
+                'is_read'    => false,
+                'created_at' => '2026-11-25 14:20:00',
+            ],
+            [
+                'id'         => 3,
+                'title'      => 'Invoice ready',
+                'message'    => 'Invoice INV-2026-0041 is ready to view and pay.',
+                'type'       => 'warning',
+                'link'       => '/customer/invoices',
+                'time_ago'   => '2 days ago',
+                'is_read'    => false,
+                'created_at' => '2026-11-24 09:15:00',
+            ],
+            [
+                'id'         => 4,
+                'title'      => 'Vehicle received in bay',
+                'message'    => 'Vehicle WP CBA-4321 checked into Bay 2 for inspection.',
+                'type'       => 'info',
+                'link'       => '/customer/overview',
+                'time_ago'   => '3 days ago',
+                'is_read'    => true,
+                'created_at' => '2026-11-23 08:30:00',
+            ],
+        ];
     }
 }
