@@ -1,0 +1,249 @@
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.staff-auth-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.staff-login-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.staff-login-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2.25rem 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.staff-login-header {
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.staff-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+.staff-brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f97316;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.staff-brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.staff-login-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.staff-login-subtitle {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin-top: 0.375rem;
+  line-height: 1.4;
+}
+
+.staff-alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+.staff-alert-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.staff-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.staff-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.staff-form-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.staff-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.staff-forgot-link {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #f97316;
+  text-decoration: none;
+}
+
+.staff-forgot-link:hover {
+  text-decoration: underline;
+  color: #ea580c;
+}
+
+.staff-input {
+  height: 42px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #0f172a;
+  padding: 0 0.875rem;
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.staff-input:focus {
+  border-color: #f97316;
+  outline: 2px solid rgba(249, 115, 22, 0.15);
+}
+
+.staff-input::placeholder {
+  color: #94a3b8;
+}
+
+.staff-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.staff-password-wrap .staff-input {
+  width: 100%;
+  padding-right: 3rem;
+}
+
+.staff-btn-password-toggle {
+  position: absolute;
+  right: 0.375rem;
+  background: none;
+  border: none;
+  padding: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.15s ease;
+}
+
+.staff-btn-password-toggle:hover {
+  color: #0f172a;
+}
+
+.staff-btn-password-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.staff-checkbox-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #64748b;
+  cursor: pointer;
+  user-select: none;
+}
+
+.staff-checkbox-wrap input[type="checkbox"] {
+  accent-color: #f97316;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.staff-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #f97316;
+  border: 1px solid #ea580c;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.staff-btn-submit:hover {
+  background-color: #ea580c;
+}
+
+.staff-btn-submit:active {
+  background-color: #c2410c;
+}
+
+.staff-switch-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.staff-switch-link {
+  color: #f97316;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+.staff-switch-link:hover {
+  text-decoration: underline;
+  color: #ea580c;
+}

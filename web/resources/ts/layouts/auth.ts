@@ -47,7 +47,7 @@ function initOtpInputs(): void {
       box.addEventListener('input', (e: Event) => {
          const inputEvent = e as InputEvent;
          const val = box.value.replace(/[^0-9]/g, '');
-         box.value = val ? val[val.length - 1] : '';
+         box.value = val ? (val[val.length - 1] ?? '') : '';
 
          box.classList.toggle('is-filled', box.value !== '');
 

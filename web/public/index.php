@@ -25,7 +25,8 @@ $builder
     ])
     ->addRoutes([
         ... require __DIR__ . '/../config/routes/dummy.php',
-        ... require __DIR__ . '/../config/routes/customer.php'
+        ... require __DIR__ . '/../config/routes/customer.php',
+        ... require __DIR__ . '/../config/routes/staff_auth.php',
     ]);
 
 if ($_SERVER['FRANKENPHP_WORKER'] ?? false) {

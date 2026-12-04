@@ -6,6 +6,8 @@
    "ts/layouts/auth.ts",
    "css/layouts/customer.css",
    "ts/layouts/customer.ts",
+   "css/layouts/staff.css",
+   "ts/layouts/staff.ts",
    // customer
    "css/customer/dashboard.css",
    "ts/customer/dashboard.ts",
@@ -21,6 +23,10 @@
    "css/customer/invoices.css",
    "ts/customer/invoices.ts",
    "css/customer/invoice-detail.css",
+   // staff
+   "css/staff/dashboard.css",
+   "ts/staff/dashboard.ts",
+   "css/staff/login.css",
    // dummy
    "css/dummy/dummy.css"
 ]

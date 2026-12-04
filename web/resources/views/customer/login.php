@@ -110,4 +110,17 @@
             </a>
         </p>
     </div>
+
+    <!-- Staff Portal Gateway Switch -->
+    <div class="auth-staff-gateway">
+        <div class="auth-divider">
+            <span class="auth-divider-text">Workshop Staff</span>
+        </div>
+        <p class="auth-staff-text">
+            Are you a workshop team member?
+            <a href="/staff/login" class="auth-switch-link">
+                Staff Portal &rarr;
+            </a>
+        </p>
+    </div>
 </form>
