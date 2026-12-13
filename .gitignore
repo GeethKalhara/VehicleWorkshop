@@ -2,6 +2,9 @@
 vendor/
 node_modules/
 
+# Templ generated Go files
+*_templ.go
+
 # Environment & secrets
 .env
 .env.*

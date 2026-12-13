@@ -1,13 +1,18 @@
 package main
 
 import (
-	"fmt"
-	"time"
+	"log"
+	"vwork/web/server"
 )
 
 func main() {
-	for {
-		fmt.Println("Hello Sailor!")
-		time.Sleep(2 * time.Second)
+	s, err := server.CreateServer()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = server.RunServer(s)
+	if err != nil {
+		log.Fatal(err)
 	}
 }

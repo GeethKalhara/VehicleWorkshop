@@ -17,3 +17,6 @@ docs/
 node_modules/
 tmp/
 vendor/
+
+*_templ.go
+*_test.go

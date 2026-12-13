@@ -40,6 +40,7 @@
             "ionutvmi.path-autocomplete",
             "foxundermoon.shell-format",
             "mikestead.dotenv",
+            "tamasfe.even-better-toml",
             // Go
             "golang.go",
             "a-h.templ",
