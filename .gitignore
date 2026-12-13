@@ -6,30 +6,22 @@ node_modules/
 .env
 .env.*
 !.env.example
-!/.docker/.env
 *.pem
 *.key
 *.crt
 
-# Build output (front-end)
-/web/resources/build/
-/web/public/assets/
-
 # Runtime & generated
-/.var/
-/tmp/
+.var/
+.tmp/
+var/
+tmp/
 *.cache
 *.log
 
 # Testing & code quality
-.phpstan-cache/
 .infection/
 coverage/
 *.html.coverage
-
-# Composer
-composer.phar
-auth.json
 
 # Docker local overrides
 docker-compose.override.yml

@@ -1,76 +1,47 @@
 {
    // ─────────────── Editor ───────────────
-   // .editorconfig is the cross-editor source of truth; these mirror it
-   // for VS Code and add what .editorconfig can't express (formatters).
+   // .editorconfig is the cross-editor source of truth.
    "editor.insertSpaces": true,
    "editor.tabSize": 3,
    "editor.detectIndentation": false,
    "editor.formatOnSave": true,
    "editor.trimAutoWhitespace": true,
+
    "files.trimTrailingWhitespace": true,
    "files.insertFinalNewline": true,
    "files.eol": "\n",
 
    // ────────────── Languages ──────────────
-   // PSR-12 requires 4-space indentation for PHP.
-   "[php]": {
-      "editor.tabSize": 4,
-      "editor.defaultFormatter": "junstyle.php-cs-fixer"
-   },
-   // Trailing whitespace can be an intentional line break in Markdown.
    "[markdown]": {
       "files.trimTrailingWhitespace": false
    },
+
    "[yaml]": {
-      "editor.defaultFormatter": "ms-azuretools.vscode-containers"
+      "editor.defaultFormatter": "davidanson.markdownlint"
    },
+
    "[shellscript]": {
       "editor.defaultFormatter": "foxundermoon.shell-format"
    },
 
-   // ─────────────── PHP tools ───────────────
-   "php-cs-fixer.executablePath": "/app/vendor/bin/php-cs-fixer",
-   "php-cs-fixer.config": "/app/.tools/.php-cs-fixer.dist.php",
-
-   "phpstan.binPath": "/app/vendor/bin/phpstan",
-   "phpstan.configFile": "/app/.tools/phpstan.neon",
-
-   "phpunit.command": "${php} ${phpargs} ${phpunit} ${phpunitargs}",
-   "phpunit.args": ["--configuration=.tools/phpunit.xml.dist"],
-   "phpunit.paths": { "${workspaceFolder}": "/app" },
-   // "Debug Test" starts this launch.json listener before running PHPUnit.
-   "phpunit.debuggerConfig": "Listen for Xdebug (web)",
-
-   // Matches "php": "^8.5" in composer.json.
-   "intelephense.environment.phpVersion": "8.5.0",
-   // PHPStan's classes only exist inside phpstan.phar; .tools/phpstan-src.php
-   // unpacks them here on container start so the editor can see them.
-   "intelephense.environment.includePaths": [".var/phpstan-src"],
+   "[go]": {
+      "editor.insertSpaces": false,
+      "editor.formatOnSave": true
+   },
 
    // ─────────────── TypeScript ───────────────
    "eslint.validate": ["typescript"],
-   // Relative to the workspace root (/app).
    "eslint.workingDirectories": [
-      { "directory": "web/resources/ts" },
+      { "directory": "web/static/ts" },
       { "directory": "web/test/e2e" }
    ],
-
-   // ─────────────── Ports ───────────────
-   // Only ports listed in devcontainer.json's forwardPorts get forwarded;
-   // nothing is forwarded just because a process started listening.
-   "remote.autoForwardPorts": false,
 
    // ─────────────── Icons ───────────────
    // File icons for docker-compose.[xxx].yml & Caddyfile.[xxx].
    "material-icon-theme.files.associations": {
-      "docker-compose.dev.yml": "docker",
-      "docker-compose.e2e.yml": "docker",
-      "Caddyfile.dev": "caddy",
-      "Caddyfile.prod": "caddy",
-      "phpat.neon": "phpstan"
+      "env.build": "env",
    },
 
-   "files.associations": {
-      "**/test/Fixtures/Assets/invalid.json": "plaintext"
-   }
+   // ─────────────── Ports ───────────────
+   "remote.autoForwardPorts": false,
 }

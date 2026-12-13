@@ -1,0 +1,13 @@
+services:
+   web:
+      build:
+         target: dev
+         args:
+            GO_DEV_IMAGE: ${GO_DEV_IMAGE:? GO_DEV_IMAGE not in .env}
+            GOLANGCI_LINT_VERSION: ${GOLANGCI_LINT_VERSION:? GOLANGCI_LINT_VERSION not in .env}
+            # BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
+      restart: "no"
+      volumes:
+         - ..:/app:cached
+      env_file:
+         - ../.env.example
