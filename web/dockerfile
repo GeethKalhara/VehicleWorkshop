@@ -1,18 +1,24 @@
 # syntax=docker/dockerfile:1
 
-ARG GO_IMAGE
-ARG GO_DEV_IMAGE
-ARG RUNTIME_IMAGE
-# ARG BUN_IMAGE
-# ARG PLAYWRIGHT_IMAGE
+ARG GO_IMAGE=scratch
+ARG GO_DEV_IMAGE=scratch
+ARG RUNTIME_IMAGE=scratch
+ARG BUN_IMAGE=scratch
+ARG PLAYWRIGHT_IMAGE=scratch
+ARG K6_IMAGE=scratch
 
 # Named stages for COPY --from (COPY --from does not expand ARGs)
 FROM ${GO_IMAGE} AS go-toolchain
-# FROM ${BUN_IMAGE} AS bun
+FROM ${BUN_IMAGE} AS bun
+FROM ${K6_IMAGE} AS k6
 
 
 # ─────────────── Development ───────────────
 FROM ${GO_DEV_IMAGE} AS dev
+WORKDIR /app/web
+
+# install Bun
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
 # install GolangCI-lint
 ARG GOLANGCI_LINT_VERSION
@@ -20,20 +26,41 @@ RUN curl -sSfL https://golangci-lint.run/install.sh \
    | sh -s -- -b /usr/local/bin v${GOLANGCI_LINT_VERSION} \
    && golangci-lint --version
 
-WORKDIR /app/web
 USER vscode
+
+# install Go dependencies
+COPY --chown=vscode:vscode web/go.mod web/go.sum ./
+RUN go mod download \
+   && go install tool
+
+# # install Bun dependencies
+# COPY --chown=vscode:vscode web/package.json web/package-lock.json ./
+# RUN bun install --frozen-lockfile
+
 EXPOSE 80
 
 CMD go tool air -c .air.toml
 
 
-# ─────────────── Test ───────────────
+# ─────────────── Test (e2e + load) ───────────────
+FROM ${PLAYWRIGHT_IMAGE} AS test
+
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=k6  /usr/bin/k6        /usr/bin/k6
+
+WORKDIR /app/web
+
+COPY web/package.json web/bun.lock ./
+RUN bun install --frozen-lockfile
+COPY web/playwright.config.ts ./
+COPY web/test/ ./test/
+
+CMD bun test:e2e
 
 # ─────────────── Assets Build ───────────────
 
 # ─────────────── Go Build ───────────────
 FROM go-toolchain AS builder
-
 WORKDIR /app/web
 
 COPY web/go.mod web/go.sum ./

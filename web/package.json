@@ -1,0 +1,20 @@
+{
+   "name": "web",
+   "module": "index.ts",
+   "type": "module",
+   "private": true,
+   "scripts": {
+      "build": "bun build.config.ts",
+      "watch": "bun build.config.ts --dev",
+      "typecheck": "tsc -p tsconfig.json && tsc -p static/tsconfig.json",
+      "test:e2e": "playwright test",
+      "test:load": ""
+   },
+   "devDependencies": {
+      "@playwright/test": "1.66.0",
+      "@types/bun": "latest"
+   },
+   "peerDependencies": {
+      "typescript": "^7"
+   }
+}

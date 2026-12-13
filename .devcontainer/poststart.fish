@@ -9,5 +9,4 @@ go install tool
 # bun install --frozen-lockfile
 cd /app
 
-exec fish
 exit 0

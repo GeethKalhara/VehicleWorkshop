@@ -45,4 +45,5 @@ set --universal hydro_cmd_duration_threshold 500
 
 echo "Hydro configured successfully!"
 
+exec fish
 exit 0

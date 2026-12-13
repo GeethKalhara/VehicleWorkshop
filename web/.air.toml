@@ -1,13 +1,13 @@
 #:schema https://json.schemastore.org/any.json
 
 root = "."
-tmp_dir = ".tmp"
+tmp_dir = "dist"
 env_files = ["../.env.example"]
 
 [build]
-  cmd = "go tool templ generate && go build -o ./.tmp/bin/server ."
-  entrypoint = ["./.tmp/bin/server"]
-  exclude_dir = [".tmp", "node_modules", "test", "static"]
+  cmd = "go tool templ generate && go build -o ./dist/bin/server ."
+  entrypoint = ["./dist/bin/server"]
+  exclude_dir = ["dist", "node_modules", "test", "static"]
   exclude_regex = ["_test.go", "_templ.go"]
   exclude_unchanged = false
   delay = 600

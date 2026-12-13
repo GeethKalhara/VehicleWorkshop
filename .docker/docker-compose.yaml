@@ -15,32 +15,38 @@ services:
       #    db:
       #       condition: service_healthy
       healthcheck:
-         test: ["CMD-SHELL", "wget -qO- http://localhost/healthcheck || exit 1"]
+         test: [ "CMD-SHELL", "wget -qO- http://localhost/healthcheck || exit 1" ]
          interval: 1m30s
          timeout: 30s
          retries: 5
          start_period: 30s
       ports:
-         - "80:80"       # HTTP
+         - "80:80" # HTTP
          - "443:443/tcp" # HTTP/2
          - "443:443/udp" # HTTP/3
+      networks:
+         default:
+            aliases:
+               - web.test
 
    # ─────────────── Test ───────────────
-   # test:
-   #    build:
-   #       context: ..
-   #       dockerfile: web/dockerfile
-   #       target: test
-   #       args:
-   #          GO_IMAGE: ${GO_IMAGE:? GO_IMAGE not in .env}
-   #          BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
-   #          PLAYWRIGHT_IMAGE: ${PLAYWRIGHT_IMAGE:? PLAYWRIGHT_IMAGE not in .env}
-   #    environment:
-   #       BASE_URL: http://web:8080
-   #    depends_on:
-   #       - web
-   #    profiles:
-   #       - test
+   test:
+      build:
+         context: ..
+         dockerfile: web/dockerfile
+         target: test
+         args:
+            BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
+            PLAYWRIGHT_IMAGE: ${PLAYWRIGHT_IMAGE:? PLAYWRIGHT_IMAGE not in .env}
+            K6_IMAGE: ${K6_IMAGE:? K6_IMAGE not in .env}
+      environment:
+         BASE_URL: http://web.test
+         K6_WEB_DASHBOARD: "true"
+         K6_WEB_DASHBOARD_EXPORT: /tests/tests/load/report.html
+      profiles: [ test ]
+      depends_on:
+         web:
+            condition: service_healthy
 
 #    # ─────────────── Database ───────────────
 #    db:

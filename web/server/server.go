@@ -1,8 +1,6 @@
 package server
 
 import (
-	"fmt"
-	"html"
 	"log"
 	"net/http"
 	"time"
@@ -12,12 +10,8 @@ import (
 func CreateServer() (*http.Server, error) {
    mux := http.NewServeMux()
 
-   mux.HandleFunc("GET /healthcheck", func(w http.ResponseWriter, r *http.Request) {
-      fmt.Fprintf(w, "Hello Sailor (from %q)", html.EscapeString(r.URL.Path))
-   })
-
-   mux.HandleFunc("GET /dummy", func(w http.ResponseWriter, r *http.Request) {
-      component := views.Hello(r.URL.Host)
+   mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
+      component := views.Health(r.URL.Host)
       w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
       if err := component.Render(r.Context(), w); err != nil {
