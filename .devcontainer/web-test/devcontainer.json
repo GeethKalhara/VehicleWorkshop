@@ -19,6 +19,7 @@
       "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly"
    ],
 
+   "postCreateCommand": "fish .devcontainer/postcreate.fish",
    "postStartCommand": "cd /app/web && bun install --frozen-lockfile",
 
    "features": {
@@ -33,7 +34,6 @@
             // Editor
             "editorconfig.editorconfig",
             "eamodio.gitlens",
-            "ms-azuretools.vscode-containers",
             "ionutvmi.path-autocomplete",
             "foxundermoon.shell-format",
             "mikestead.dotenv",
@@ -44,6 +44,7 @@
             // Test
             "ms-playwright.playwright",
             "k6.k6",
+            "moonolgerd.k6-test-explorer",
             // Markdown
             "davidanson.markdownlint",
             "shd101wyy.markdown-preview-enhanced"
