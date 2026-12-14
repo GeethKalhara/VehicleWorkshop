@@ -6,6 +6,10 @@ import (
 )
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "healthcheck" {
+		os.Exit(0)
+	}
+
 	s, err := server.CreateServer()
 	if err != nil {
 		log.Fatal(err)

@@ -1,8 +1,8 @@
 {
-   "name": "Vehicle Workshop - dev",
+   "name": "web",
    "dockerComposeFile": [
-      "../.docker/docker-compose.yaml",
-      "../.docker/docker-compose.dev.yaml"
+      "../../.docker/docker-compose.yaml",
+      "../../.docker/docker-compose.dev.yaml"
    ],
    "service": "web",
    "runServices": ["web"],
@@ -48,7 +48,6 @@
             "a-h.templ",
             // Web
             "oven.bun-vscode",
-            "ms-playwright.playwright",
             "ecmel.vscode-html-css",
             // Markdown
             "davidanson.markdownlint",

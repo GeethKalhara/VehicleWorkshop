@@ -1,0 +1,60 @@
+{
+   "name": "test",
+   "dockerComposeFile": [
+      "../../.docker/docker-compose.yaml",
+      "../../.docker/docker-compose.dev.yaml"
+   ],
+   "service": "test",
+   "runServices": ["web", "test"],
+   "shutdownAction": "none",
+   "overrideCommand": true,
+
+   "workspaceFolder": "/app",
+   "remoteUser": "ubuntu",
+
+   "mounts": [
+      // Host git identity
+      "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly",
+      // SSH keys (for git push)
+      "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly"
+   ],
+
+   "postStartCommand": "cd /app/web && bun install --frozen-lockfile",
+
+   "features": {
+      "ghcr.io/meaningful-ooo/devcontainer-features/fish:2": {
+         "fisher": true
+      }
+   },
+
+   "customizations": {
+      "vscode": {
+         "extensions": [
+            // Editor
+            "editorconfig.editorconfig",
+            "eamodio.gitlens",
+            "ms-azuretools.vscode-containers",
+            "ionutvmi.path-autocomplete",
+            "foxundermoon.shell-format",
+            "mikestead.dotenv",
+            "tamasfe.even-better-toml",
+            // Web
+            "oven.bun-vscode",
+            "ecmel.vscode-html-css",
+            // Test
+            "ms-playwright.playwright",
+            "k6.k6",
+            // Markdown
+            "davidanson.markdownlint",
+            "shd101wyy.markdown-preview-enhanced"
+         ],
+         "settings": {
+            "bun.test.enable": false,
+            "terminal.integrated.defaultProfile.linux": "fish",
+            "terminal.integrated.profiles.linux": {
+               "fish": { "path": "/usr/bin/fish" }
+            }
+         }
+      }
+   }
+}
