@@ -22,7 +22,7 @@ end
 
 # Symbols
 set --universal hydro_symbol_prompt "❯"
-set --universal hydro_symbol_git_dirty "●"
+set --universal hydro_symbol_git_dirty "*"
 set --universal hydro_symbol_git_ahead "↑"
 set --universal hydro_symbol_git_behind "↓"
 
@@ -45,5 +45,4 @@ set --universal hydro_cmd_duration_threshold 500
 
 echo "Hydro configured successfully!"
 
-exec fish
 exit 0

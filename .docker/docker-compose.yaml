@@ -1,8 +1,9 @@
-name: vehicleworkshop
+name: vwork
 
 services:
    # ─────────────── Web ───────────────
    web:
+      image: web:${VERSION:-latest}
       build:
          context: ..
          dockerfile: web/dockerfile
@@ -31,6 +32,7 @@ services:
 
    # ─────────────── Test ───────────────
    test:
+      image: test:${VERSION:-latest}
       build:
          context: ..
          dockerfile: web/dockerfile

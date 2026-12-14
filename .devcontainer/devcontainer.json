@@ -13,8 +13,10 @@
    "remoteUser": "vscode",
 
    "mounts": [
-      // Host git identity (read-only)
-      "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly"
+      // Host git identity
+      "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly",
+      // SSH keys (for git push)
+      "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly"
    ],
 
    "postCreateCommand": "fish .devcontainer/postcreate.fish",
