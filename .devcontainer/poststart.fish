@@ -6,7 +6,7 @@
 cd /app/web/
 go mod download
 go install tool
-# bun install --frozen-lockfile
-cd /app
+bun install --frozen-lockfile
 
+cd /app
 exit 0

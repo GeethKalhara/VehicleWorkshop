@@ -38,6 +38,9 @@ type EntryPoint = [path: string, dirent: Dirent<string>];
 type ManifestEntry = [path: string, hashed: string];
 type BuildArtifact = { manifest: ManifestEntry[], produced: Set<string> };
 
+const log = (msg: string) => console.log(`static: ${msg}`);
+const err = (msg: string) => console.error(`static: ${msg}`);
+
 /**
  * List all files in a directory
  * Ignores any components/ subdirectory
@@ -116,8 +119,8 @@ async function buildTsCss(entries: EntryPoint[]): Promise<BuildArtifact | null> 
    });
 
    if (!result.success) {
-      for (const log of result.logs)
-         console.error(log);
+      for (const msg of result.logs)
+         err(String(msg));
       return null;
    }
 
@@ -147,6 +150,8 @@ async function buildManifest(...manifests: ManifestEntry[][]) {
 }
 
 async function build(): Promise<Set<string> | null> {
+   const start = performance.now();
+
    const bundle: EntryPoint[] = [];
    const copy: EntryPoint[] = [];
 
@@ -163,21 +168,33 @@ async function build(): Promise<Set<string> | null> {
       buildRemainder(copy)
    ])
 
-   if (!bundled)
+   if (!bundled) {
+      err('build FAILED (errors above), keeping previous output');
       return null;
+   }
+
    await buildManifest(bundled.manifest, copied.manifest);
-   return new Set([...bundled.produced, ...copied.produced]);
+
+   const produced = new Set([...bundled.produced, ...copied.produced]);
+   const duration = Math.round(performance.now() - start);
+   log(`built ${bundle.length} bundled + ${copy.length} copied → ${produced.size} files in ${duration} ms`);
+
+   return produced;
 }
 
-/** Deletes every file under OUT_DIR that isn't in keep. */
+/**
+ * Deletes every file under OUT_DIR that isn't in keep.
+ */
 async function prune(keep: Set<string>): Promise<void> {
    const dirents = await readdir(OUT_DIR, { recursive: true, withFileTypes: true });
-   await Promise.all(dirents
+   const stale = dirents
       .filter(d => d.isFile())
       .map(d => join(d.parentPath, d.name))
-      .filter(file => !keep.has(file))
-      .map(file => rm(file, { force: true }))
-   );
+      .filter(file => !keep.has(file));
+
+   await Promise.all(stale.map(file => rm(file, { force: true })));
+   if (stale.length > 0)
+      log(`pruned ${stale.length} stale file(s)`);
 }
 
 /**
@@ -220,13 +237,14 @@ async function watchBuild(): Promise<void> {
    });
 
    let timer: Timer | undefined;
-   watch(SRC_DIR, { recursive: true }, () => {
+   watch(SRC_DIR, { recursive: true }, (event, file) => {
+      log(`${event}: ${file ?? '(unknown)'}`);
       clearTimeout(timer);
       timer = setTimeout(rebuild, 50);
    });
 
    rebuild();
-   console.log(`Watching ${SRC_DIR} for changes…`);
+   log(`Watching ${SRC_DIR} for changes…`);
 }
 
 if (DEVMODE) {
@@ -236,4 +254,5 @@ if (DEVMODE) {
    if (!produced)
       process.exit(1);
    await prune(produced);
+   log('production build complete');
 }

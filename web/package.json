@@ -8,7 +8,7 @@
       "watch": "bun build.config.ts --dev",
       "typecheck": "tsc -p tsconfig.json && tsc -p static/tsconfig.json",
       "test:e2e": "playwright test",
-      "test:load": ""
+      "test:load": "echo 'no load tests yet'"
    },
    "devDependencies": {
       "@playwright/test": "1.66.0",

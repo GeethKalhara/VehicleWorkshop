@@ -8,14 +8,13 @@ ARG PLAYWRIGHT_IMAGE=scratch
 ARG K6_IMAGE=scratch
 
 # Named stages for COPY --from (COPY --from does not expand ARGs)
-FROM ${GO_IMAGE} AS go-toolchain
+FROM ${GO_IMAGE} AS go
 FROM ${BUN_IMAGE} AS bun
 FROM ${K6_IMAGE} AS k6
 
 
 # ─────────────── Development ───────────────
 FROM ${GO_DEV_IMAGE} AS dev
-WORKDIR /app/web
 
 # install Bun
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
@@ -26,20 +25,22 @@ RUN curl -sSfL https://golangci-lint.run/install.sh \
    | sh -s -- -b /usr/local/bin v${GOLANGCI_LINT_VERSION} \
    && golangci-lint --version
 
+RUN mkdir -p /app/web && chown -R vscode:vscode /app
 USER vscode
+WORKDIR /app/web
 
 # install Go dependencies
 COPY --chown=vscode:vscode web/go.mod web/go.sum ./
 RUN go mod download \
    && go install tool
 
-# # install Bun dependencies
-# COPY --chown=vscode:vscode web/package.json web/package-lock.json ./
-# RUN bun install --frozen-lockfile
+# install Bun dependencies
+COPY --chown=vscode:vscode web/package.json web/bun.lock ./
+RUN bun install --frozen-lockfile
 
 EXPOSE 80
 
-CMD go tool air -c .air.toml
+CMD ["sh", "-c", "bun run watch & exec go tool air -c .air.toml"]
 
 
 # ─────────────── Test (e2e + load) ───────────────
@@ -55,19 +56,28 @@ RUN bun install --frozen-lockfile
 COPY web/playwright.config.ts ./
 COPY web/test/ ./test/
 
-CMD bun test:e2e
+CMD ["sh", "-c", "bun run test:e2e & bun run test:load"]
+
 
 # ─────────────── Assets Build ───────────────
+FROM bun as static
+WORKDIR /app/web
+
+COPY web/package.json web/bun.lock ./
+RUN bun install --frozen-lockfile
+
+COPY --exclude=server --exclude=test --exclude=views web/ ./
+RUN bun run build
+
 
 # ─────────────── Go Build ───────────────
-FROM go-toolchain AS builder
+FROM go AS builder
 WORKDIR /app/web
 
 COPY web/go.mod web/go.sum ./
 RUN go mod download
 
 COPY --exclude=test --exclude=static web/ ./
-
 RUN CGO_ENABLED=0 GOOS=linux go build \
    -trimpath \
    -ldflags="-s -w" \
