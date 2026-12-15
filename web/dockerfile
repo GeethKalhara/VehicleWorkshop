@@ -25,6 +25,11 @@ RUN curl -sSfL https://golangci-lint.run/install.sh \
    | sh -s -- -b /usr/local/bin v${GOLANGCI_LINT_VERSION} \
    && golangci-lint --version
 
+# install fish shell
+RUN apt-get update \
+   && apt-get install -y --no-install-recommends fish \
+   && rm -rf /var/lib/apt/lists/*
+
 RUN mkdir -p /app/web && chown -R vscode:vscode /app
 USER vscode
 WORKDIR /app/web
@@ -47,7 +52,11 @@ CMD ["sh", "-c", "bun run watch & exec go tool air -c .air.toml"]
 FROM ${PLAYWRIGHT_IMAGE} AS test
 
 # Free UID 1000 so Dev Containers can remap pwuser to the host user's UID
-RUN userdel --remove ubuntu
+# install fish shell
+RUN userdel --remove ubuntu \
+   && apt-get update \
+   && apt-get install -y --no-install-recommends fish \
+   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=k6  /usr/bin/k6        /usr/bin/k6

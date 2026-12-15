@@ -1,12 +1,19 @@
 #!/usr/bin/env fish
 
-# git pull
+## Git
+git pull
 
 ## Web
 cd /app/web/
-go mod download
-go install tool
-bun install --frozen-lockfile
+
+if command -q go
+   go mod download
+   go install tool
+end
+
+if command -q bun
+   bun install --frozen-lockfile
+end
 
 cd /app
 exit 0

@@ -20,13 +20,7 @@
    ],
 
    "postCreateCommand": "fish .devcontainer/postcreate.fish",
-   "postStartCommand": "cd /app/web && bun install --frozen-lockfile",
-
-   "features": {
-      "ghcr.io/meaningful-ooo/devcontainer-features/fish:2": {
-         "fisher": true
-      }
-   },
+   "postStartCommand": "fish .devcontainer/poststart.fish",
 
    "customizations": {
       "vscode": {
