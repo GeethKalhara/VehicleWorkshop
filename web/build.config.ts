@@ -29,7 +29,7 @@ import { Dirent, watch } from 'fs';
 import { mkdir, readdir, rename, rm } from 'fs/promises';
 import path, { dirname, join, relative, resolve } from 'path';
 
-const DEVMODE = process.argv.includes('--dev');
+const ENV_DEV = Bun.env.ENV_DEV !== undefined || process.argv.includes('--dev');
 const SRC_DIR = join(import.meta.dir, './static/');
 const OUT_DIR = join(import.meta.dir, './dist/static');
 const MANIFEST_DIR = join(import.meta.dir, './dist/bin');
@@ -100,8 +100,8 @@ async function buildTsCss(entries: EntryPoint[]): Promise<BuildArtifact | null> 
       target: 'browser',
       format: 'esm',
       splitting: true,
-      minify: !DEVMODE,
-      sourcemap: DEVMODE ? 'external' : 'none',
+      minify: !ENV_DEV,
+      sourcemap: ENV_DEV ? 'external' : 'none',
       naming: {
          entry: '[dir]/[name]-[hash].[ext]',
          chunk: 'chunks/[hash].[ext]',                          // a shared chunk's name is just whichever entry Bun saw first
@@ -114,7 +114,7 @@ async function buildTsCss(entries: EntryPoint[]): Promise<BuildArtifact | null> 
       },
       publicPath: '/static/',
       metafile: true,
-      drop: DEVMODE ? [] : ['console', 'debugger'],
+      drop: ENV_DEV ? [] : ['console', 'debugger'],
       throw: false,
    });
 
@@ -247,7 +247,7 @@ async function watchBuild(): Promise<void> {
    log(`Watching ${SRC_DIR} for changes…`);
 }
 
-if (DEVMODE) {
+if (ENV_DEV) {
    await watchBuild();
 } else {
    const produced = await build();

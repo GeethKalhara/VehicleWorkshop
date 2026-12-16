@@ -45,6 +45,13 @@ RUN bun install --frozen-lockfile
 
 EXPOSE 80
 
+HEALTHCHECK \
+   --interval=30s \
+   --timeout=3s \
+   --start-period=120s \
+   --retries=3 \
+   CMD ["/app/web/dist/bin/server", "healthcheck"]
+
 CMD ["sh", "-c", "bun run watch & exec go tool air -c .air.toml"]
 
 
@@ -104,5 +111,12 @@ COPY --from=builder /tmp/bin/server /usr/bin/server
 EXPOSE 80/tcp
 EXPOSE 443/tcp
 EXPOSE 443/udp
+
+HEALTHCHECK \
+   --interval=30s \
+   --timeout=3s \
+   --start-period=10s \
+   --retries=3 \
+   CMD ["/usr/bin/server", "healthcheck"]
 
 ENTRYPOINT ["/usr/bin/server"]

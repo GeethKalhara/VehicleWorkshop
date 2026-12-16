@@ -9,9 +9,6 @@ services:
             GOLANGCI_LINT_VERSION: ${GOLANGCI_LINT_VERSION:? GOLANGCI_LINT_VERSION not in .env}
             BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
       restart: "no"
-      healthcheck:
-         test: ["CMD", "curl", "-fsS", "http://localhost/health"]
-         start_period: 120s
       volumes:
          - ..:/app:cached
          - node_modules:/app/web/node_modules
@@ -24,8 +21,6 @@ services:
       image: test:dev
       restart: "no"
       depends_on: !reset {}
-      environment:
-         K6_WEB_DASHBOARD_EXPORT: /app/web/dist/load/report.html
       volumes:
          - ..:/app:cached
          - node_modules:/app/web/node_modules

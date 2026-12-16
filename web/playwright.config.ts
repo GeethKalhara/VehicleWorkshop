@@ -17,7 +17,10 @@ export default defineConfig({
 
    reporter: [
       ['list'],
-      ['html', { outputFolder: './dist/e2e/report', open: 'never' }],
+      ['html', {
+         outputFolder: './dist/e2e/report',
+         open: 'never'
+      }],
    ],
 
    use: {
