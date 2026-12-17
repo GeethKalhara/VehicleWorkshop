@@ -8,13 +8,15 @@ echo "Git Hooks path set to ./.githooks"
 
 
 ## Fisher
-fisher install catppuccin/fish
-fish_config theme choose "catppuccin-mocha"
-
-echo "Installed fisher with catppuccin-mocha theme"
+curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
+fisher install jorgebucaran/fisher
 
 
 ## Hydro: Catppuccin Mocha
+fisher install catppuccin/fish
+fish_config theme choose "catppuccin-mocha"
+
+echo "Installed catppuccin-mocha theme"
 
 if not functions -q hydro
    fisher install jorgebucaran/hydro
