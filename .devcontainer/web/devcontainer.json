@@ -33,6 +33,7 @@
             "foxundermoon.shell-format",
             "mikestead.dotenv",
             "tamasfe.even-better-toml",
+            "redhat.vscode-yaml",
             // Go
             "golang.go",
             "a-h.templ",

@@ -17,7 +17,7 @@
    },
 
    "[yaml]": {
-      "editor.defaultFormatter": "davidanson.markdownlint"
+      "editor.defaultFormatter": "redhat.vscode-yaml"
    },
 
    "[shellscript]": {
@@ -32,8 +32,8 @@
    // ─────────────── TypeScript ───────────────
    "eslint.validate": ["typescript"],
    "eslint.workingDirectories": [
-      { "directory": "web/static/ts" },
-      { "directory": "web/test/e2e" }
+      "!cwd/web/static",
+      "!cwd/web/test"
    ],
 
    // ─────────────── Icons ───────────────

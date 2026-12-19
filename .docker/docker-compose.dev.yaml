@@ -20,7 +20,7 @@ services:
       user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
       image: test:dev
       restart: "no"
-      depends_on: !reset {}
+      # depends_on: !reset {}
       volumes:
          - ..:/app:cached
          - node_modules:/app/web/node_modules
