@@ -2,24 +2,24 @@ package controllers
 
 import (
 	"net/http"
-	"vwork/web/server/middleware"
+
+	"vwork/web/app/middleware"
 	"vwork/web/views"
 )
 
-type SysDeps struct {}
+type SysDeps struct {
+	Logger middleware.Middleware
+}
 
 func RegisterSysController(mux *http.ServeMux, deps SysDeps) {
-
-	logger := middleware.Logger("System Controller")
-
 	mux.Handle("GET /health", middleware.Chain(
 		http.HandlerFunc(health),
-		logger,
+		deps.Logger,
 	))
 
 	mux.Handle("GET /demo", middleware.Chain(
 		http.HandlerFunc(demo),
-		logger,
+		deps.Logger,
 	))
 }
 

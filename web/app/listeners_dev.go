@@ -1,13 +1,13 @@
 //go:build dev
 
-package server
+package app
 
 import (
 	"net/http"
 	"time"
 )
 
-func newListeners(mux http.Handler) ([]listener, error) {
+func NewListeners(mux http.Handler) ([]Listener, error) {
 	dev := &http.Server{
 		Addr:              ":80",
 		Handler:           mux,
@@ -16,7 +16,13 @@ func newListeners(mux http.Handler) ([]listener, error) {
 		MaxHeaderBytes:    1 << 20,
 	}
 
-	return []listener{
-		{name: "http", critical: true, serve: dev.ListenAndServe, shutdown: dev.Shutdown, close: dev.Close},
+	return []Listener{
+		{
+			name:     "http",
+			critical: true,
+			serve:    dev.ListenAndServe,
+			shutdown: dev.Shutdown,
+			close:    dev.Close,
+		},
 	}, nil
 }

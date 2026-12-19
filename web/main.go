@@ -2,14 +2,15 @@ package main
 
 import (
 	"context"
-	"errors"
 	"log"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
-	"vwork/web/server"
+	"vwork/web/app"
+	"vwork/web/app/controllers"
+	"vwork/web/app/middleware"
 )
 
 func main() {
@@ -18,10 +19,38 @@ func main() {
 		os.Exit(healthcheck())
 	}
 
-	s, err := server.NewServer()
-	if err != nil {
-		log.Fatal(err)
+   app, err := createserver()
+   if err != nil {
+      log.Fatalf("Cannot create server: %v", err)
+   }
+
+	ctx := context.Background()
+	if err := runserver(ctx, app); err != nil {
+		log.Fatalf("Server error: %v", err)
 	}
+}
+
+func createserver() (*app.App, error) {
+	mux := http.NewServeMux()
+
+   // register middleware
+	logger := middleware.Logger()
+
+	// register controllers
+	controllers.RegisterSysController(mux, controllers.SysDeps{
+		Logger: logger,
+	})
+
+	ls, err := app.NewListeners(mux)
+	if err != nil {
+		return nil, err
+	}
+
+	return &app.App{Listeners: ls}, nil
+}
+
+func runserver(ctx context.Context, app *app.App) error {
+	errchan := make(chan error, 1)
 
 	// listen for termination signals
 	stop := make(chan os.Signal, 1)
@@ -29,26 +58,33 @@ func main() {
 
 	go func() {
 		log.Println("Server listening")
-		if err := s.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-			log.Fatalf("HTTP server error: %v", err)
-		}
+		errchan <- app.ListenAndServe()
 	}()
 
-	// Block until termination signal
-	<-stop
-	log.Println("Shutting down server")
+	// Block until
+	select {
+	case err := <-errchan:
+		return err
+	case <-stop:
+		log.Println("Shutdown signaled")
+	case <-ctx.Done():
+		log.Println("Context Canceled")
+	}
 
+	log.Println("Shutting down server")
 	ctx, cancel := context.WithTimeout(
 		context.Background(),
 		10*time.Second,
 	)
 	defer cancel()
 
-	if err := s.Shutdown(ctx); err != nil {
+	if err := app.Shutdown(ctx); err != nil {
 		log.Printf("Graceful shutdown failed: %v", err)
+		return err
 	}
 
 	log.Println("Server stopped")
+	return nil
 }
 
 func healthcheck() int {
@@ -65,6 +101,5 @@ func healthcheck() int {
 	if res.StatusCode != http.StatusOK {
 		return 1
 	}
-
 	return 0
 }
