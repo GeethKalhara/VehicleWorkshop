@@ -6,8 +6,7 @@ import (
 	"vwork/web/views"
 )
 
-type SysDeps struct {
-}
+type SysDeps struct {}
 
 func RegisterSysController(mux *http.ServeMux, deps SysDeps) {
 
