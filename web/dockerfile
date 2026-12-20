@@ -19,6 +19,9 @@ FROM ${GO_DEV_IMAGE} AS dev
 # install Bun
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
+# Use our pinned golangci-lint, not the one bundled in the base image
+RUN rm -f /go/bin/golangci-lint
+
 # install GolangCI-lint
 ARG GOLANGCI_LINT_VERSION
 RUN curl -sSfL https://golangci-lint.run/install.sh \
