@@ -16,8 +16,14 @@
       "files.trimTrailingWhitespace": false
    },
 
+   "[dockercompose]": {
+      "editor.defaultFormatter": "SashaBusinaro.yaml-compose-sorter",
+      "editor.formatOnSave": true
+   },
+   
    "[yaml]": {
-      "editor.defaultFormatter": "redhat.vscode-yaml"
+      "editor.defaultFormatter": "SashaBusinaro.yaml-compose-sorter",
+      "editor.formatOnSave": true
    },
 
    "[shellscript]": {

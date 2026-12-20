@@ -1,10 +1,10 @@
 #!/usr/bin/env fish
 
 ## Git
-git config core.hooksPath .githooks
-chmod +x .githooks/*
+# git config core.hooksPath .githooks
+# chmod +x .githooks/*
 
-echo "Git Hooks path set to ./.githooks"
+# echo "Git Hooks path set to ./.githooks"
 
 
 ## Fisher

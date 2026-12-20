@@ -23,6 +23,7 @@ dist/
 logs/
 *.cache
 *.log
+*.zip
 
 # Testing & code quality
 .infection/

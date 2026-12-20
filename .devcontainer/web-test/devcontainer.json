@@ -33,6 +33,7 @@
             "mikestead.dotenv",
             "tamasfe.even-better-toml",
             "redhat.vscode-yaml",
+            "sashabusinaro.yaml-compose-sorter",
             // Web
             "oven.bun-vscode",
             "ecmel.vscode-html-css",
