@@ -1,7 +1,0 @@
-#!/bin/sh
-set -eux
-
-# Heavier checks — full-project static analysis and the full test suite.
-# Runs once per push, not once per commit, so the extra time is acceptable
-
-exit 0
