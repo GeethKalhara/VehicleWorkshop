@@ -12,6 +12,8 @@ services:
             GO_IMAGE: ${GO_IMAGE:? GO_IMAGE not in .env}
             RUNTIME_IMAGE: ${RUNTIME_IMAGE:? RUNTIME_IMAGE not in .env}
       restart: unless-stopped
+      env_file:
+         - ../web/.env
       # depends_on:
       #    db:
       #       condition: service_healthy
@@ -36,7 +38,7 @@ services:
             PLAYWRIGHT_IMAGE: ${PLAYWRIGHT_IMAGE:? PLAYWRIGHT_IMAGE not in .env}
             K6_IMAGE: ${K6_IMAGE:? K6_IMAGE not in .env}
       environment:
-         BASE_URL: http://web.test
+         BASE_URL: https://web.test
          K6_WEB_DASHBOARD: "true"
          K6_WEB_DASHBOARD_EXPORT: /app/web/dist/load/report/index.html
       profiles: [ test ]

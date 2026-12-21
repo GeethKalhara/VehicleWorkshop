@@ -6,48 +6,47 @@
    "editor.detectIndentation": false,
    "editor.formatOnSave": true,
    "editor.trimAutoWhitespace": true,
-
    "files.trimTrailingWhitespace": true,
    "files.insertFinalNewline": true,
    "files.eol": "\n",
-
    // ────────────── Languages ──────────────
    "[markdown]": {
       "files.trimTrailingWhitespace": false
    },
-
    "[dockercompose]": {
       "editor.defaultFormatter": "SashaBusinaro.yaml-compose-sorter",
       "editor.formatOnSave": true
    },
-   
    "[yaml]": {
-      "editor.defaultFormatter": "SashaBusinaro.yaml-compose-sorter",
+      "editor.defaultFormatter": "redhat.vscode-yaml",
       "editor.formatOnSave": true
    },
-
+   "yaml.customTags": [
+      "!override sequence",
+      "!reset sequence",
+      "!override mapping",
+      "!reset mapping"
+   ],
    "[shellscript]": {
       "editor.defaultFormatter": "foxundermoon.shell-format"
    },
-
    "[go]": {
       "editor.insertSpaces": false,
       "editor.formatOnSave": true
    },
-
    // ─────────────── TypeScript ───────────────
-   "eslint.validate": ["typescript"],
+   "eslint.validate": [
+      "typescript"
+   ],
    "eslint.workingDirectories": [
       "!cwd/web/static",
       "!cwd/web/test"
    ],
-
    // ─────────────── Icons ───────────────
    // File icons for docker-compose.[xxx].yml & Caddyfile.[xxx].
    "material-icon-theme.files.associations": {
       "env.build": "env",
    },
-
    // ─────────────── Ports ───────────────
    "remote.autoForwardPorts": false,
 }
