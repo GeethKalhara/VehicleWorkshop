@@ -5,10 +5,13 @@ node_modules/
 # Templ generated Go files
 *_templ.go
 
-# Environment & secrets
+# Environment
 .env
 .env.*
 !.env.example
+!.env.ci
+
+# Secrets
 *.pem
 *.key
 *.crt
