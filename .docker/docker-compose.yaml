@@ -19,8 +19,6 @@ services:
       #       condition: service_healthy
       ports:
          - "80:80" # HTTP
-         - "443:443/tcp" # HTTP/2
-         - "443:443/udp" # HTTP/3
       networks:
          default:
             aliases:
@@ -38,7 +36,7 @@ services:
             PLAYWRIGHT_IMAGE: ${PLAYWRIGHT_IMAGE:? PLAYWRIGHT_IMAGE not in .env}
             K6_IMAGE: ${K6_IMAGE:? K6_IMAGE not in .env}
       environment:
-         BASE_URL: https://web.test
+         BASE_URL: http://web.test
          K6_WEB_DASHBOARD: "true"
          K6_WEB_DASHBOARD_EXPORT: /app/web/dist/load/report/index.html
       profiles: [ test ]

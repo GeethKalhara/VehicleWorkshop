@@ -112,9 +112,7 @@ FROM ${RUNTIME_IMAGE} AS prod
 
 COPY --from=builder /tmp/bin/server /usr/bin/server
 
-EXPOSE 80/tcp
-EXPOSE 443/tcp
-EXPOSE 443/udp
+EXPOSE 80
 
 HEALTHCHECK \
    --interval=30s \
