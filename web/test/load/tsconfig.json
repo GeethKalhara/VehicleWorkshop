@@ -1,0 +1,14 @@
+{
+   "extends": "../../tsconfig.base.json",
+   "compilerOptions": {
+      "lib": [
+         "ESNext"
+      ],
+      "types": [
+         "k6"
+      ]
+   },
+   "include": [
+      "**/*.test.ts"
+   ]
+}

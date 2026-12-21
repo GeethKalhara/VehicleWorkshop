@@ -1,20 +1,22 @@
 .git
 .gitignore
+.editorconfig
+README.md
 
 .env
 .env.*
 !.env.example
 
-
 .devcontainer/
 .docker/
 .githooks/
+.tmp/
 .var/
 .vscode/
 docs/
 node_modules/
+tmp/
 vendor/
-**/public/assets/
 
-README.md
-.editorconfig
+*_templ.go
+*_test.go
