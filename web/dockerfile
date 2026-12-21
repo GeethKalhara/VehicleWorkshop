@@ -100,10 +100,11 @@ COPY web/go.mod web/go.sum ./
 RUN go mod download
 
 COPY --exclude=test --exclude=static web/ ./
-RUN CGO_ENABLED=0 GOOS=linux go build \
-   -trimpath \
-   -ldflags="-s -w" \
-   -o /tmp/bin/server .
+RUN go tool templ generate \
+   && CGO_ENABLED=0 GOOS=linux go build \
+      -trimpath \
+      -ldflags="-s -w" \
+      -o /tmp/bin/server .
 
 
 # ─────────────── Production ───────────────
