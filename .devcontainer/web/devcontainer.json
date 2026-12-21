@@ -37,6 +37,7 @@
             "sashabusinaro.yaml-compose-sorter",
             // Github
             "github.vscode-github-actions",
+            "marcovr.actions-shell-scripts",
             // Go
             "golang.go",
             "a-h.templ",
