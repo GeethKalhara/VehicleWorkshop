@@ -1,0 +1,49 @@
+name: verify
+
+on:
+   pull_request:
+      branches: [staging]
+   push:
+      branches: [staging]
+
+permissions:
+   contents: read
+
+concurrency:
+   group: verify-${{ github.ref }}
+   cancel-in-progress: true
+
+env:
+   DOCKER: >-
+      docker compose -p vwork-ci
+      -f .docker/docker-compose.yaml
+      -f .docker/docker-compose.dev.yaml
+      --env-file .docker/.env
+   # One-off container from the dev `web` service: no air, no dependencies.
+   # root: the runner's checkout is owned by a different UID than the image's vscode user.
+   # -buildvcs=false: Go would otherwise try to read git metadata of a repo owned by another user.
+   RUN: >-
+      run --rm --no-deps -u root -e GOFLAGS=-buildvcs=false web
+
+jobs:
+   check:
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v4
+
+         - name: Build dev image
+           run: $DOCKER build web
+
+         - name: fmt, vet, lint, typecheck
+           run: $DOCKER $RUN sh /app/.github/scripts/check.sh
+
+   test:
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v4
+
+         - name: Build dev image
+           run: $DOCKER build web
+
+         - name: unit + integration tests
+           run: $DOCKER $RUN sh /app/.github/scripts/test.sh

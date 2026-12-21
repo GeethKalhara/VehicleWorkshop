@@ -17,6 +17,10 @@ import (
 func CreateServer(port string) (*http.Server, error) {
 	mux := http.NewServeMux()
 
+   // register infrastructure (Databases, Cache, Filestore)
+
+   // register module facades (CustomerVehicle, Indentity, Job)
+
 	// register middleware
 	logger := middleware.Logger()
 
