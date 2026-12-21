@@ -30,7 +30,7 @@ RUN curl -sSfL https://golangci-lint.run/install.sh \
 
 # install fish shell
 RUN apt-get update \
-   && apt-get install -y --no-install-recommends fish \
+   && apt-get install -y --no-install-recommends fish shellcheck \
    && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /app/web && chown -R vscode:vscode /app
@@ -65,7 +65,7 @@ FROM ${PLAYWRIGHT_IMAGE} AS test
 # install fish shell
 RUN userdel --remove ubuntu \
    && apt-get update \
-   && apt-get install -y --no-install-recommends fish \
+   && apt-get install -y --no-install-recommends fish shellcheck \
    && rm -rf /var/lib/apt/lists/*
 
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun

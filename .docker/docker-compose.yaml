@@ -3,7 +3,7 @@ name: vwork
 services:
    # ─────────────── Web ───────────────
    web:
-      image: web:${VERSION:-latest}
+      image: vwork-web:${VERSION:-latest}
       build:
          context: ..
          dockerfile: web/dockerfile
@@ -26,7 +26,7 @@ services:
 
    # ─────────────── Test ───────────────
    test:
-      image: test:${VERSION:-latest}
+      image: vwork-test:${VERSION:-latest}
       build:
          context: ..
          dockerfile: web/dockerfile

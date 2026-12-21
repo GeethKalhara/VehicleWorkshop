@@ -36,6 +36,7 @@
             "sashabusinaro.yaml-compose-sorter",
             // Github
             "github.vscode-github-actions",
+            "marcovr.actions-shell-scripts",
             // Web
             "oven.bun-vscode",
             "ecmel.vscode-html-css",
