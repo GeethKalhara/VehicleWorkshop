@@ -2,9 +2,11 @@ package views
 
 import (
 	"bytes"
-	"github.com/a-h/templ"
 	"log"
+	"log/slog"
 	"net/http"
+
+	"github.com/a-h/templ"
 )
 
 func Render(w http.ResponseWriter, r *http.Request, c templ.Component) {
@@ -15,5 +17,9 @@ func Render(w http.ResponseWriter, r *http.Request, c templ.Component) {
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	buf.WriteTo(w)
+	_, err := buf.WriteTo(w)
+	if err != nil {
+		slog.Error("Write Error:", "error", err)
+		return
+	}
 }

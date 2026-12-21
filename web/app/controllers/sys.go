@@ -1,6 +1,7 @@
 package controllers
 
 import (
+	"log/slog"
 	"net/http"
 
 	"vwork/web/app/middleware"
@@ -25,7 +26,11 @@ func RegisterSysController(mux *http.ServeMux, deps SysDeps) {
 
 func health(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte("ok"))
+	_, err := w.Write([]byte("ok"))
+	if err != nil {
+		slog.Error("Write Error:", "error", err)
+		return
+	}
 }
 
 func demo(w http.ResponseWriter, r *http.Request) {

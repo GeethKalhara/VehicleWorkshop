@@ -6,7 +6,7 @@
    "scripts": {
       "build": "bun build.config.ts",
       "watch": "bun build.config.ts --dev",
-      "typecheck": "tsc -p tsconfig.json && tsc -p static/tsconfig.json",
+      "typecheck": "tsc -p static/tsconfig.json && tsc -p test/e2e/tsconfig.json && tsc -p test/load/tsconfig.json",
       "e2e": "playwright test",
       "e2e:codegen": "sh -c '[ -n \"$WAYLAND_DISPLAY\" ] && unset DISPLAY; exec playwright codegen \"$@\"' --",
       "load": "k6 run test/load/fire.test.ts"
