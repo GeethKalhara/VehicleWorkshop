@@ -36,7 +36,7 @@ func CreateServer(port string) (*http.Server, error) {
 
 func RunServer(ctx context.Context, server *http.Server) error {
 	errchan := make(chan error, 1)
-   defer close(errchan)
+	defer close(errchan)
 
 	// listen for termination signals
 	stop := make(chan os.Signal, 1)

@@ -6,9 +6,9 @@ import (
 )
 
 type FileMeta struct {
-	Size int64
+	Size        int64
 	ContentType string
-	Filename string
+	Filename    string
 }
 
 type Filestore interface {

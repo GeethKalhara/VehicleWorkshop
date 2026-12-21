@@ -9,7 +9,7 @@ func Healthcheck(port string) int {
 	client := http.Client{
 		Timeout: 2 * time.Second,
 	}
-   defer client.CloseIdleConnections()
+	defer client.CloseIdleConnections()
 
 	res, err := client.Get("http://127.0.0.1:" + port + "/health")
 	if err != nil {
