@@ -3,66 +3,72 @@ package app
 import (
 	"context"
 	"errors"
-	"fmt"
-	"log/slog"
+	"log"
+	"net"
 	"net/http"
-	"sync/atomic"
+	"os"
+	"os/signal"
+	"syscall"
 	"time"
+	"vwork/web/app/controllers"
+	"vwork/web/app/middleware"
 )
 
-type App struct {
-	Listeners []Listener
-	degraded  atomic.Bool
+func CreateServer(port string) (*http.Server, error) {
+	mux := http.NewServeMux()
+
+	// register middleware
+	logger := middleware.Logger()
+
+	// register controllers
+	controllers.RegisterSysController(mux, controllers.SysDeps{
+		Logger: logger,
+	})
+
+	return &http.Server{
+		Addr:              net.JoinHostPort("", port),
+		Handler:           mux,
+		ReadHeaderTimeout: 5 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    1 << 20,
+	}, nil
 }
 
-func (app *App) Degraded() bool {
-	return app.degraded.Load()
-}
+func RunServer(ctx context.Context, server *http.Server) error {
+	errchan := make(chan error, 1)
+   defer close(errchan)
 
-func (app *App) ListenAndServe() error {
-	errchan := make(chan ListenerError, len(app.Listeners))
+	// listen for termination signals
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM, syscall.SIGABRT)
 
-	for _, l := range app.Listeners {
-		go l.ListenAndServe(errchan)
+	go func() {
+		log.Println("Server listening")
+		errchan <- server.ListenAndServe()
+	}()
+
+	// Block until
+	select {
+	case err := <-errchan:
+		return err
+	case <-stop:
+		log.Println("Shutdown signaled")
+	case <-ctx.Done():
+		log.Println("Context Canceled")
 	}
 
-	for up := len(app.Listeners); up > 0; up-- {
-		err := <-errchan
+	log.Println("Shutting down server")
+	ctx, cancel := context.WithTimeout(
+		context.Background(),
+		10*time.Second,
+	)
+	defer cancel()
 
-		if e := err.Unwrap(); e == nil || errors.Is(e, http.ErrServerClosed) {
-			continue // graceful shutdown in progress: keep draining
-		}
-
-		if err.critical {
-			slog.Error("critical listener died, shutting down", "listener", err.name, "err", err.Unwrap())
-
-			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-			defer cancel()
-
-			_ = app.Shutdown(ctx)
-			for up--; up > 0; up-- {
-				<-errchan // wait for the others to stop
-			}
-			return fmt.Errorf("%s listener: %w", err.name, err.Unwrap())
-		}
-
-		slog.Error("listener died, continuing degraded", "listener", err.name, "err", err.Unwrap())
-		app.degraded.Store(true)
+	if err := server.Shutdown(ctx); err != nil {
+		log.Printf("Graceful shutdown failed: %v", err)
+		return errors.Join(err, server.Close())
 	}
 
+	log.Println("Server stopped")
 	return nil
-}
-
-func (app *App) Shutdown(ctx context.Context) error {
-	errchan := make(chan error, len(app.Listeners))
-	var err error = nil
-
-	for _, l := range app.Listeners {
-		go l.Shutdown(ctx, errchan)
-	}
-
-	for i := len(app.Listeners); i > 0; i-- {
-		err = errors.Join(err, <-errchan)
-	}
-	return err
 }

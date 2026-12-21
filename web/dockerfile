@@ -78,7 +78,7 @@ RUN bun install --frozen-lockfile
 COPY web/playwright.config.ts ./
 COPY web/test/ ./test/
 
-CMD ["sh", "-c", "bun run test:e2e & bun run test:load"]
+CMD ["sh", "-c", "bun run e2e & bun run load"]
 
 
 # ─────────────── Assets Build ───────────────
