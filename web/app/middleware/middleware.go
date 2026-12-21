@@ -24,7 +24,7 @@ func Logger() Middleware {
          start := time.Now()
          next.ServeHTTP(w, r)
          log.Printf("%s %s %s", r.Method, r.URL.Path, time.Since(start))
-         slog.Info("Moggin", "method", r.Method, "path", r.URL.Path, "time", time.Since(start))
+         slog.Info("Logging", "method", r.Method, "path", r.URL.Path, "time", time.Since(start))
       })
    }
 }
