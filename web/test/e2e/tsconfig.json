@@ -1,18 +1,14 @@
-// web/test/e2e/tsconfig.json
 {
-   "extends": "../../../tsconfig.json",
+   "extends": "../../tsconfig.base.json",
    "compilerOptions": {
-      "composite": true,
       "lib": [
          "ESNext"
       ],
       "types": [
-         "bun",
-         "node"
-      ],
-      "tsBuildInfoFile": "../../../.var/cache/tsconfig.tsbuildinfo",
+         "bun"
+      ]
    },
    "include": [
-      "./**/*.ts"
+      "**/*.spec.ts"
    ]
 }

@@ -1,6 +1,0 @@
-<?php
-/**
- * @var string $message
- */
-?>
-<p>Message: <i id='msg'><?= $message ?></i></p>

@@ -1,0 +1,66 @@
+name: vwork
+
+services:
+   # ─────────────── Web ───────────────
+   web:
+      image: web:${VERSION:-latest}
+      build:
+         context: ..
+         dockerfile: web/dockerfile
+         target: prod
+         args:
+            GO_IMAGE: ${GO_IMAGE:? GO_IMAGE not in .env}
+            RUNTIME_IMAGE: ${RUNTIME_IMAGE:? RUNTIME_IMAGE not in .env}
+      restart: unless-stopped
+      env_file:
+         - ../web/.env
+      # depends_on:
+      #    db:
+      #       condition: service_healthy
+      ports:
+         - "80:80" # HTTP
+         - "443:443/tcp" # HTTP/2
+         - "443:443/udp" # HTTP/3
+      networks:
+         default:
+            aliases:
+               - web.test
+
+   # ─────────────── Test ───────────────
+   test:
+      image: test:${VERSION:-latest}
+      build:
+         context: ..
+         dockerfile: web/dockerfile
+         target: test
+         args:
+            BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
+            PLAYWRIGHT_IMAGE: ${PLAYWRIGHT_IMAGE:? PLAYWRIGHT_IMAGE not in .env}
+            K6_IMAGE: ${K6_IMAGE:? K6_IMAGE not in .env}
+      environment:
+         BASE_URL: https://web.test
+         K6_WEB_DASHBOARD: "true"
+         K6_WEB_DASHBOARD_EXPORT: /app/web/dist/load/report/index.html
+      profiles: [ test ]
+      depends_on:
+         web:
+            condition: service_healthy
+
+#    # ─────────────── Database ───────────────
+#    db:
+#       image: postgres:18
+#       restart: unless-stopped
+#       environment:
+#          POSTGRES_DB: ${DB_NAME:-vehicle_workshop}
+#          POSTGRES_USER: ${DB_USER:-postgres}
+#          POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+#       volumes:
+#          - postgres_data:/var/lib/postgresql/data
+#       healthcheck:
+#          test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+#          interval: 5s
+#          timeout: 5s
+#          retries: 5
+
+# volumes:
+#    postgres_data:

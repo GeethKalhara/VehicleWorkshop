@@ -1,0 +1,58 @@
+{
+   "name": "web",
+   "dockerComposeFile": [
+      "../../.docker/docker-compose.yaml",
+      "../../.docker/docker-compose.dev.yaml"
+   ],
+   "service": "web",
+   "runServices": ["web"],
+   "shutdownAction": "stopCompose",
+   "overrideCommand": false,
+
+   "workspaceFolder": "/app",
+   "remoteUser": "vscode",
+
+   "mounts": [
+      // Host git identity
+      "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly",
+      // SSH keys (for git push)
+      "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly"
+   ],
+
+   "postCreateCommand": "fish .devcontainer/postcreate.fish",
+   "postStartCommand": "fish .devcontainer/poststart.fish",
+
+   "customizations": {
+      "vscode": {
+         "extensions": [
+            // Editor
+            "editorconfig.editorconfig",
+            "eamodio.gitlens",
+            "cweijan.vscode-database-client2",
+            "ionutvmi.path-autocomplete",
+            "foxundermoon.shell-format",
+            "mikestead.dotenv",
+            "tamasfe.even-better-toml",
+            "redhat.vscode-yaml",
+            "sashabusinaro.yaml-compose-sorter",
+            // Github
+            "github.vscode-github-actions",
+            // Go
+            "golang.go",
+            "a-h.templ",
+            // Web
+            "oven.bun-vscode",
+            "ecmel.vscode-html-css",
+            // Markdown
+            "davidanson.markdownlint",
+            "shd101wyy.markdown-preview-enhanced"
+         ],
+         "settings": {
+            "terminal.integrated.defaultProfile.linux": "fish",
+            "terminal.integrated.profiles.linux": {
+               "fish": { "path": "/usr/bin/fish" }
+            }
+         }
+      }
+   }
+}

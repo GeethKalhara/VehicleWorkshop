@@ -1,0 +1,83 @@
+name: ci
+
+on:
+   pull_request:
+      branches: [staging]
+   push:
+      branches: [staging]
+
+permissions:
+   contents: read
+
+concurrency:
+   group: ci-${{ github.ref }}
+   cancel-in-progress: true
+
+env:
+   # Dev image + dev override: same toolchain developers use locally.
+   DEV: >-
+      docker compose -p vwork-ci
+      -f .docker/docker-compose.yaml
+      -f .docker/docker-compose.dev.yaml
+      --env-file .docker/.env
+   # One-off container from the dev `web` service: no air, no dependencies.
+   # root: the runner's checkout is owned by a different UID than the image's vscode user.
+   # -buildvcs=false: Go would otherwise try to read git metadata of a repo owned by another user.
+   RUN: >-
+      run --rm --no-deps -u root -e GOFLAGS=-buildvcs=false web
+
+jobs:
+   check:
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v4
+
+         - name: Build dev image
+           run: $DEV build web
+
+         - name: fmt, vet, lint, typecheck
+           run: |
+              $DEV $RUN sh -c '
+                set -e
+                cd /app/web
+                go tool templ generate
+
+                unformatted="$(gofmt -l /app/web /app/core)"
+                if [ -n "$unformatted" ]; then
+                  echo "Not gofmt-formatted:"; echo "$unformatted"; exit 1
+                fi
+
+                go vet ./...
+                go vet -tags dev ./...
+                golangci-lint run ./...
+
+                cd /app/core
+                go vet ./...
+                golangci-lint run ./...
+
+                cd /app/web
+                bun install --frozen-lockfile
+                bun run typecheck
+              '
+
+   test:
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v4
+
+         - name: Build dev image
+           run: $DEV build web
+
+         - name: unit + integration tests
+           run: |
+              $DEV $RUN sh -c '
+                set -e
+                cd /app/web
+                go tool templ generate
+                go test -race ./...
+                go test -race -tags integration ./...
+
+                cd /app/core
+                go test -race ./...
+                go test -race -tags integration ./...
+              '
