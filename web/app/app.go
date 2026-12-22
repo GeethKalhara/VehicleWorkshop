@@ -23,10 +23,12 @@ func CreateServer(port string) (*http.Server, error) {
 
 	// register middleware
 	logger := middleware.Logger()
+   csrfprotect := middleware.CsrfProtect()
 
 	// register controllers
 	controllers.RegisterSysController(mux, controllers.SysDeps{
 		Logger: logger,
+      CsrfProtect: csrfprotect,
 	})
 
 	return &http.Server{

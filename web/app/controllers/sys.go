@@ -10,6 +10,7 @@ import (
 
 type SysDeps struct {
 	Logger middleware.Middleware
+   CsrfProtect middleware.Middleware
 }
 
 func RegisterSysController(mux *http.ServeMux, deps SysDeps) {
