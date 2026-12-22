@@ -3,7 +3,7 @@ package app
 import (
 	"context"
 	"errors"
-	"log"
+	"log/slog"
 	"net"
 	"net/http"
 	"os"
@@ -47,7 +47,7 @@ func RunServer(ctx context.Context, server *http.Server) error {
 	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM, syscall.SIGABRT)
 
 	go func() {
-		log.Println("Server listening")
+		slog.Info("server listening")
 		errchan <- server.ListenAndServe()
 	}()
 
@@ -56,12 +56,12 @@ func RunServer(ctx context.Context, server *http.Server) error {
 	case err := <-errchan:
 		return err
 	case <-stop:
-		log.Println("Shutdown signaled")
+		slog.Info("shutdown signaled")
 	case <-ctx.Done():
-		log.Println("Context Canceled")
+		slog.Info("context Canceled")
 	}
 
-	log.Println("Shutting down server")
+	slog.Info("shutting down server")
 	ctx, cancel := context.WithTimeout(
 		context.Background(),
 		10*time.Second,
@@ -69,10 +69,10 @@ func RunServer(ctx context.Context, server *http.Server) error {
 	defer cancel()
 
 	if err := server.Shutdown(ctx); err != nil {
-		log.Printf("Graceful shutdown failed: %v", err)
+		slog.Error("graceful shutdown failed", "err", err)
 		return errors.Join(err, server.Close())
 	}
 
-	log.Println("Server stopped")
+	slog.Info("server stopped")
 	return nil
 }
