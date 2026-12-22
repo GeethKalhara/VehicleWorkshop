@@ -2,7 +2,6 @@ package views
 
 import (
 	"bytes"
-	"log"
 	"log/slog"
 	"net/http"
 
@@ -12,7 +11,7 @@ import (
 func Render(w http.ResponseWriter, r *http.Request, c templ.Component) {
 	var buf bytes.Buffer
 	if err := c.Render(r.Context(), &buf); err != nil {
-		log.Printf("templ render %s: %v", r.URL.Path, err)
+		slog.Error("templ render", "path", r.URL.Path, "err", err)
 		http.Error(w, "rendering failed", http.StatusInternalServerError)
 		return
 	}

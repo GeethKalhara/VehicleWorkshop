@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"log"
+	"log/slog"
 	"os"
 	"vwork/web/app"
 )
@@ -19,11 +19,11 @@ func main() {
 
 	server, err := app.CreateServer(port)
 	if err != nil {
-		log.Fatalf("Cannot create server: %v", err)
+		slog.Error("cannot create server", "err", err)
 	}
 
 	ctx := context.Background()
 	if err := app.RunServer(ctx, server); err != nil {
-		log.Fatalf("Server error: %v", err)
+		slog.Error("server error", "err", err)
 	}
 }
