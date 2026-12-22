@@ -45,7 +45,7 @@
             "k6.k6",
             "moonolgerd.k6-test-explorer",
             // Markdown
-            "davidanson.markdownlint",
+            "davidanson.vscode-markdownlint",
             "shd101wyy.markdown-preview-enhanced"
          ],
          "settings": {

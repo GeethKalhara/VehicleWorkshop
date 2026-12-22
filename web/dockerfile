@@ -82,7 +82,7 @@ CMD ["sh", "-c", "bun run e2e & bun run load"]
 
 
 # ─────────────── Assets Build ───────────────
-FROM bun as static
+FROM bun AS static
 WORKDIR /app/web
 
 COPY web/package.json web/bun.lock ./

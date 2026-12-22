@@ -2,9 +2,12 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 import type { Options } from 'k6/options';
 
-const BASE_URL = __ENV.BASE_URL;
-if (!BASE_URL)
-   throw new Error('BASE_URL is not set');
+function Get(path: string): ReturnType<typeof http.get> {
+   const baseUrl = __ENV.BASE_URL;
+   if (!baseUrl)
+      throw new Error('BASE_URL is not set');
+   return http.get(`${baseUrl}${path}`)
+}
 
 export const options: Options = {
    vus: 5,
@@ -17,7 +20,7 @@ export const options: Options = {
 };
 
 export default function () {
-   const res = http.get(`${BASE_URL}/health`);
+   const res = Get('/health')
    check(res, {
       'status is 200': (r) => r.status === 200,
    });

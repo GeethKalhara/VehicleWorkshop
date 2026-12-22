@@ -45,7 +45,7 @@
             "oven.bun-vscode",
             "ecmel.vscode-html-css",
             // Markdown
-            "davidanson.markdownlint",
+            "davidanson.vscode-markdownlint",
             "shd101wyy.markdown-preview-enhanced"
          ],
          "settings": {
