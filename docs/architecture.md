@@ -17,10 +17,8 @@ flowchart TD
    subgraph core ["core/ (module vwork/core)"]
       mods[modules/ facades] --> infra[infrastructure/]
    end
-   console["console/ (planned)"] --> mods
-   console --> infra
    app --> mods
-   app --> infra
+   app -.-> infra
    infra --> pg[(PostgreSQL)]
    infra --> vk[(Valkey)]
    infra --> fs[(disk)]
