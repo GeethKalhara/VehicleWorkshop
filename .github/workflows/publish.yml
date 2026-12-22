@@ -16,6 +16,11 @@ concurrency:
    group: publish-${{ github.ref }}
    cancel-in-progress: false # never abort a publish halfway
 
+env:
+   IMAGE_TAGS: |
+      type=semver,pattern={{version}}
+      type=raw,value=latest,enable={{is_default_branch}}
+
 jobs:
    image:
       runs-on: ubuntu-latest
@@ -51,12 +56,8 @@ jobs:
          - id: meta
            uses: docker/metadata-action@v5
            with:
-              images: ghcr.io/${{ github.repository_owner }}/vwork
-              tags: |
-                 type=ref,event=branch
-                 type=semver,pattern={{version}}
-                 type=sha
-                 type=raw,value=latest,enable={{is_default_branch}}
+              images: ghcr.io/${{ github.repository_owner }}/vwork-web
+              tags: ${{ env.IMAGE_TAGS }}
 
          - name: Build and push to GHCR
            id: build
@@ -97,16 +98,13 @@ jobs:
          - id: meta
            uses: docker/metadata-action@v5
            with:
-              images: docker.io/${{ vars.DOCKERHUB_USERNAME }}/vwork
-              tags: |
-                 type=ref,event=branch
-                 type=semver,pattern={{version}}
-                 type=sha
+              images: docker.io/${{ vars.DOCKERHUB_USERNAME }}/vwork-web
+              tags: ${{ env.IMAGE_TAGS }}
 
          - name: Copy the exact image from GHCR to Docker Hub
            env:
               TAGS: ${{ steps.meta.outputs.tags }}
-              SOURCE: ghcr.io/${{ github.repository_owner }}/vwork@${{ needs.image.outputs.digest }}
+              SOURCE: ghcr.io/${{ github.repository_owner }}/vwork-web@${{ needs.image.outputs.digest }}
            run: |
               args=()
               while IFS= read -r tag; do
