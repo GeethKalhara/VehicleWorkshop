@@ -13,6 +13,16 @@
    "[markdown]": {
       "files.trimTrailingWhitespace": false
    },
+   // ─────────────── Markdown ───────────────
+   "markdownlint.config": {
+      "MD013": false, // prose wraps naturally
+      "MD010": {
+         "code_blocks": false
+      }, // Go code blocks use tabs (gofmt)
+      "MD024": {
+         "siblings_only": true
+      } // repeated sub-headings under different parents
+   },
    "[dockercompose]": {
       "editor.defaultFormatter": "SashaBusinaro.yaml-compose-sorter",
       "editor.formatOnSave": true
