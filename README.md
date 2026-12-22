@@ -1,10 +1,11 @@
 # 🔧 vwork: Vehicle Workshop Management System
 
-vwork runs a vehicle workshop: customers book appointments for their vehicles, and staff manage those appointments, jobs, quotations and payments. 
+vwork runs a vehicle workshop: customers book appointments for their vehicles, and staff manage those appointments, jobs, quotations and payments.
 
 The server is written in [Go](https://go.dev/doc/tutorial/getting-started) with [Templ](https://templ.guide) views, built by our team as an academic group project.
 
-**Built with:** 
+**Built with:**
+
 - [Go](https://go.dev/doc/tutorial/getting-started) 1.27
 - [Templ](https://templ.guide/)
 - [Bun](https://bun.com/) (TypeScript + CSS)
