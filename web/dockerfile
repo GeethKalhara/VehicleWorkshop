@@ -86,7 +86,7 @@ FROM bun AS static
 WORKDIR /app/web
 
 COPY web/package.json web/bun.lock ./
-RUN bun install --frozen-lockfile
+RUN bun install --frozen-lockfile --production
 
 COPY --exclude=server --exclude=test --exclude=views web/ ./
 RUN bun run build
@@ -101,9 +101,9 @@ RUN go mod download
 
 COPY --exclude=test --exclude=static web/ ./
 RUN go tool templ generate \
-   && CGO_ENABLED=0 GOOS=linux go build \
+   && CGO_ENABLED=0 go build \
       -trimpath \
-      -ldflags="-s -w" \
+      -ldflags="-s" \
       -o /tmp/bin/server .
 
 

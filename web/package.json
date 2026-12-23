@@ -14,9 +14,7 @@
    "devDependencies": {
       "@playwright/test": "1.66.0",
       "@types/bun": "latest",
-      "@types/k6": "^2.4.1"
-   },
-   "peerDependencies": {
+      "@types/k6": "^2.4.1",
       "typescript": "^7"
    }
 }
