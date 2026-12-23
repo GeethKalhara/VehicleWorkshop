@@ -3,22 +3,23 @@ name: vwork
 services:
    # ─────────────── Web ───────────────
    web:
-      image: vwork-web:${VERSION:-latest}
+      image: vwork-web:latest
       build:
          context: ..
          dockerfile: web/dockerfile
          target: prod
          args:
             GO_IMAGE: ${GO_IMAGE:? GO_IMAGE not in .env}
+            BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
             RUNTIME_IMAGE: ${RUNTIME_IMAGE:? RUNTIME_IMAGE not in .env}
       restart: unless-stopped
-      env_file:
-         - ../web/.env
       # depends_on:
       #    db:
       #       condition: service_healthy
       ports:
          - "80:80" # HTTP
+      env_file:
+         - ../web/.env
       networks:
          default:
             aliases:
@@ -26,7 +27,7 @@ services:
 
    # ─────────────── Test ───────────────
    test:
-      image: vwork-test:${VERSION:-latest}
+      image: vwork-test:latest
       build:
          context: ..
          dockerfile: web/dockerfile
@@ -35,14 +36,14 @@ services:
             BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
             PLAYWRIGHT_IMAGE: ${PLAYWRIGHT_IMAGE:? PLAYWRIGHT_IMAGE not in .env}
             K6_IMAGE: ${K6_IMAGE:? K6_IMAGE not in .env}
+      depends_on:
+         web:
+            condition: service_healthy
       environment:
          BASE_URL: http://web.test
          K6_WEB_DASHBOARD: "true"
          K6_WEB_DASHBOARD_EXPORT: /app/web/dist/load/report/index.html
       profiles: [ test ]
-      depends_on:
-         web:
-            condition: service_healthy
 
 #    # ─────────────── Database ───────────────
 #    db:

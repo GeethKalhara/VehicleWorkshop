@@ -60,7 +60,7 @@ vwork/
 | --- | --- |
 | [Getting started](docs/getting-started.md) | set up the dev containers |
 | [Architecture](docs/architecture.md) | understand how the pieces fit |
-| [Development](docs/development.md) | add a route, view, middleware or asset |
+| [Development](docs/development.md) | add a route, view, middleware or static asset |
 | [Configuration](docs/configuration.md) | see every environment variable and where secrets go |
 | [Testing](docs/testing.md) | run unit, integration, e2e and load tests |
 | [CI/CD](docs/ci-cd.md) | understand branches, checks, releases and images |

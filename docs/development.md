@@ -11,7 +11,7 @@ The **web** container runs two watchers side by side (`CMD` in the `dev` stage):
 | Watcher | Watches | Does | Output |
 | --- | --- | --- | --- |
 | **air** (`web/.air.toml`) | `*.go`, `*.templ` | `go tool templ generate && go build -tags dev`, then restarts the server | `web/dist/bin/server` |
-| **Bun** (`bun run watch`) | `web/static/**` | rebuilds TS/CSS, copies other files, rewrites the manifest | `web/dist/static/`, `web/dist/bin/asset.manifest.json` |
+| **Bun** (`bun run watch`) | `web/static/**` | rebuilds TS/CSS, copies other files, rewrites the manifest | `web/dist/static/`, `web/dist/bin/static.manifest.json` |
 
 Notes:
 
@@ -101,7 +101,7 @@ Everything under `web/static/` is picked up automatically:
 
 Images and fonts imported from CSS or TS land in `media/`, and chunks shared between entrypoints land in `chunks/`. URLs are served from `/static/`.
 
-Prod builds (`bun run build`) minify and strip `console`/`debugger`. Dev builds (`bun run watch`, or with `APP_ENV=dev` set) keep readable output and external source maps.
+Prod builds (`bun run build`) minify and strip `console`/`debugger`. Dev builds (`bun run watch`) keep readable output and external source maps.
 
 `bun run typecheck` type-checks `static/`, `test/e2e/` and `test/load/`. CI runs it.
 

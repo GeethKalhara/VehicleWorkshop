@@ -4,11 +4,11 @@
 /**
  * resources build pipeline
  * ------------------------
- * Builds css, ts and others into assets for the browser, and write a
+ * Builds css, ts and others into static assets for the browser, and write a
  * manifest that is used to map source paths to hashed files.
  *
  *    ./static  =>  ./dist/static/**
- *              +   ./dist/bin/assets.json
+ *              +   ./dist/static/static.manifest.json
  *
  *    css/staff.css        => css/staff-x4j2av4s.css
  *    static/img/logo.png  => static/img/logo-k3j9x2a1.png
@@ -27,12 +27,26 @@
 
 import { Dirent, watch } from 'fs';
 import { mkdir, readdir, rename, rm } from 'fs/promises';
-import path, { dirname, join, relative, resolve } from 'path';
+import { relative, resolve, sep } from 'path';
+import { parseArgs } from 'util';
 
-const DEV = Bun.env.APP_ENV === 'dev' || process.argv.includes('--dev');
-const SRC_DIR = join(import.meta.dir, './static/');
-const OUT_DIR = join(import.meta.dir, './dist/static');
-const MANIFEST_DIR = join(import.meta.dir, './dist/bin');
+const { values: args } = parseArgs({
+   args: Bun.argv.slice(2),
+   options: {
+      dev: {
+         type: 'boolean',
+         default: false
+      },
+      outdir: {
+         type: 'string',
+         default: './dist/static/'
+      },
+   },
+});
+
+const DEV = args.dev;
+const SRC_DIR = resolve(import.meta.dir, './static/');
+const OUT_DIR = resolve(import.meta.dir, args.outdir);
 
 type EntryPoint = [path: string, dirent: Dirent<string>];
 type ManifestEntry = [path: string, hashed: string];
@@ -47,7 +61,7 @@ const err = (msg: string) => console.error(`static: ${msg}`);
  */
 async function listFiles(dir: string): Promise<EntryPoint[]> {
    const inComponents = (e: Dirent<string>) => relative(SRC_DIR, e.parentPath)
-      .split(path.sep)
+      .split(sep)
       .includes('components');
 
    const isIgnored = (name: string) => /^tsconfig.*\.json$/.test(name)
@@ -61,7 +75,7 @@ async function listFiles(dir: string): Promise<EntryPoint[]> {
 
    const dirents = (await readdir(dir, { recursive: true, withFileTypes: true }))
       .filter(d => d.isFile() && !(inComponents(d) || isIgnored(d.name)))
-      .map(d => [join(d.parentPath, d.name), d] as EntryPoint);
+      .map(d => [resolve(d.parentPath, d.name), d] as EntryPoint);
 
    return dirents;
 }
@@ -81,7 +95,7 @@ async function buildRemainder(entries: EntryPoint[]): Promise<BuildArtifact> {
       const bytes = await Bun.file(path).bytes();
       const hash = Bun.hash(bytes).toString(36).slice(0, 8);
       const outrel = srcrel.replace(/(\.[^./]+)?$/, `-${hash}$1`);
-      const out = join(OUT_DIR, outrel);
+      const out = resolve(OUT_DIR, outrel);
 
       if (!(await Bun.file(out).exists()))
          await Bun.write(out, bytes);
@@ -104,8 +118,8 @@ async function buildTsCss(entries: EntryPoint[]): Promise<BuildArtifact | null> 
       sourcemap: DEV ? 'external' : 'none',
       naming: {
          entry: '[dir]/[name]-[hash].[ext]',
-         chunk: 'chunks/[hash].[ext]',                          // a shared chunk's name is just whichever entry Bun saw first
-         asset: 'media/[name]-[hash].[ext]',
+         chunk: '[dir]/chunks/[hash].[ext]',                          // a shared chunk's name is just whichever entry Bun saw first
+         asset: '[dir]/media/[name]-[hash].[ext]',
       },
       loader: {
          '.png': 'file', '.jpg': 'file', '.jpeg': 'file', '.webp': 'file',
@@ -139,14 +153,15 @@ async function buildTsCss(entries: EntryPoint[]): Promise<BuildArtifact | null> 
    return { manifest, produced };
 }
 
-async function buildManifest(...manifests: ManifestEntry[][]) {
+async function buildManifest(...manifests: ManifestEntry[][]): Promise<string> {
    const data = JSON.stringify(Object.fromEntries(manifests.flatMap(s => [...s])));
-   const out = join(MANIFEST_DIR, 'asset.manifest.json');
+   const out = resolve(OUT_DIR, 'static.manifest.json');
    const tmp = `${out}.tmp`;
 
-   await mkdir(MANIFEST_DIR, { recursive: true });
+   await mkdir(OUT_DIR, { recursive: true });
    await Bun.write(tmp, data);
    await rename(tmp, out);
+   return out;
 }
 
 async function build(): Promise<Set<string> | null> {
@@ -173,9 +188,9 @@ async function build(): Promise<Set<string> | null> {
       return null;
    }
 
-   await buildManifest(bundled.manifest, copied.manifest);
+   const manifest = await buildManifest(bundled.manifest, copied.manifest);
 
-   const produced = new Set([...bundled.produced, ...copied.produced]);
+   const produced = new Set([manifest, ...bundled.produced, ...copied.produced]);
    const duration = Math.round(performance.now() - start);
    log(`built ${bundle.length} bundled + ${copy.length} copied → ${produced.size} files in ${duration} ms`);
 
@@ -189,7 +204,7 @@ async function prune(keep: Set<string>): Promise<void> {
    const dirents = await readdir(OUT_DIR, { recursive: true, withFileTypes: true });
    const stale = dirents
       .filter(d => d.isFile())
-      .map(d => join(d.parentPath, d.name))
+      .map(d => resolve(d.parentPath, d.name))
       .filter(file => !keep.has(file));
 
    await Promise.all(stale.map(file => rm(file, { force: true })));

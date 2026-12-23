@@ -112,9 +112,9 @@ It then calls `Shutdown` with a 10-second deadline, which stops accepting connec
 
 ## 🎨 Static assets
 
-`web/static/` is the source; `bun run build` turns it into `web/dist/static/` with content-hashed names plus a manifest at `web/dist/bin/asset.manifest.json`. Views will look up hashed names through the manifest. See [development.md](development.md#-static-assets).
+`web/static/` is the source; `bun run build` turns it into `web/dist/static/` with content-hashed names plus a manifest at `web/dist/static/static.manifest.json`. Views will look up hashed names through the manifest. See [development.md](development.md#-static-assets).
 
-**Current state:** the Go server doesn't serve `/static/` yet, and the prod image doesn't include the built assets.
+**Current state:** the Go server doesn't serve `/static/` yet, and the prod image doesn't include the built static-assets.
 
 ---
 
