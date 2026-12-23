@@ -9,5 +9,5 @@ import (
 
 // Relative to web/, where air runs the server.
 func staticFiles() (fs.FS, error) {
-   return os.DirFS("dist/static"), nil
+	return os.DirFS("dist/static"), nil
 }

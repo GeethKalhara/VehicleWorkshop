@@ -11,5 +11,5 @@ import (
 var embedded embed.FS
 
 func staticFiles() (fs.FS, error) {
-   return fs.Sub(embedded, "dist/static")
+	return fs.Sub(embedded, "dist/static")
 }

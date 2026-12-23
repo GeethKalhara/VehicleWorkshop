@@ -19,11 +19,11 @@ import (
 func CreateServer(port string, static fs.FS) (*http.Server, error) {
 	mux := http.NewServeMux()
 
-   // register static files
-   if err := views.LoadManifest(static); err != nil {
+	// register static files
+	if err := views.LoadManifest(static); err != nil {
 		return nil, err
 	}
-   mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
 
 	// register infrastructure (Databases, Cache, Filestore)
 
