@@ -1,10 +1,11 @@
 # 🔧 vwork: Vehicle Workshop Management System
 
-vwork runs a vehicle workshop: customers book appointments for their vehicles, and staff manage those appointments, jobs, quotations and payments. 
+vwork runs a vehicle workshop: customers book appointments for their vehicles, and staff manage those appointments, jobs, quotations and payments.
 
 The server is written in [Go](https://go.dev/doc/tutorial/getting-started) with [Templ](https://templ.guide) views, built by our team as an academic group project.
 
-**Built with:** 
+**Built with:**
+
 - [Go](https://go.dev/doc/tutorial/getting-started) 1.27
 - [Templ](https://templ.guide/)
 - [Bun](https://bun.com/) (TypeScript + CSS)
@@ -59,7 +60,7 @@ vwork/
 | --- | --- |
 | [Getting started](docs/getting-started.md) | set up the dev containers |
 | [Architecture](docs/architecture.md) | understand how the pieces fit |
-| [Development](docs/development.md) | add a route, view, middleware or asset |
+| [Development](docs/development.md) | add a route, view, middleware or static asset |
 | [Configuration](docs/configuration.md) | see every environment variable and where secrets go |
 | [Testing](docs/testing.md) | run unit, integration, e2e and load tests |
 | [CI/CD](docs/ci-cd.md) | understand branches, checks, releases and images |

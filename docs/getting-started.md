@@ -25,7 +25,7 @@ There are two dev container definitions, both built from `.docker/docker-compose
 
 | Container | Folder | Runs | Use it for |
 | --- | --- | --- | --- |
-| **web** | `.devcontainer/web/` | air (Go hot reload) + Bun asset watcher | writing Go, templ, TS and CSS |
+| **web** | `.devcontainer/web/` | air (Go hot reload) + Bun static asset watcher | writing Go, templ, TS and CSS |
 | **test** | `.devcontainer/web-test/` | an idle shell in the Playwright image, plus `web` beside it | e2e, load tests, Playwright codegen |
 
 Your project folder is mounted at `/app` in both, so edits apply without a rebuild. Rebuild only after changing a Dockerfile, a Compose file or `.docker/.env`.
@@ -74,7 +74,7 @@ From a terminal on the host, in the repo root:
 docker compose -f .docker/docker-compose.yaml -f .docker/docker-compose.dev.yaml --env-file .docker/.env logs -f web
 ```
 
-Air prints Go build errors. Lines prefixed `static:` come from the asset watcher.
+Air prints Go build errors. Lines prefixed `static:` come from the static asset watcher.
 
 ---
 

@@ -44,6 +44,9 @@
       "editor.insertSpaces": false,
       "editor.formatOnSave": true
    },
+   "[templ]": {
+      "editor.defaultFormatter": "a-h.templ"
+   },
    // ─────────────── TypeScript ───────────────
    "eslint.validate": [
       "typescript"

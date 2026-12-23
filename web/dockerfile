@@ -81,12 +81,12 @@ COPY web/test/ ./test/
 CMD ["sh", "-c", "bun run e2e & bun run load"]
 
 
-# ─────────────── Assets Build ───────────────
+# ─────────────── Static Assets Build ───────────────
 FROM bun AS static
 WORKDIR /app/web
 
 COPY web/package.json web/bun.lock ./
-RUN bun install --frozen-lockfile
+RUN bun install --frozen-lockfile --production
 
 COPY --exclude=server --exclude=test --exclude=views web/ ./
 RUN bun run build
@@ -100,10 +100,11 @@ COPY web/go.mod web/go.sum ./
 RUN go mod download
 
 COPY --exclude=test --exclude=static web/ ./
+COPY --from=static /app/web/dist/static ./dist/static
 RUN go tool templ generate \
-   && CGO_ENABLED=0 GOOS=linux go build \
+   && CGO_ENABLED=0 go build \
       -trimpath \
-      -ldflags="-s -w" \
+      -ldflags="-s" \
       -o /tmp/bin/server .
 
 

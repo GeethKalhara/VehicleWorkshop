@@ -17,7 +17,7 @@ Everything about vwork that doesn't fit in the [README](../README.md).
 | Doc | Covers |
 | --- | --- |
 | [getting-started.md](getting-started.md) | dev containers, first run |
-| [development.md](development.md) | hot reload, adding routes, views, middleware, assets, infrastructure |
+| [development.md](development.md) | hot reload, adding routes, views, middleware, static assets, infrastructure |
 | [configuration.md](configuration.md) | env files, secrets, variable reference |
 | [testing.md](testing.md) | unit, integration, e2e, load |
 | [troubleshoot.md](troubleshoot.md) | known problems and their fixes |
