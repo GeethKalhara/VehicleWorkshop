@@ -19,7 +19,7 @@ Each runnable component reads `./<component>/.env`. Only `web` exists today. Tem
 
 | File | Used in | Notes |
 | --- | --- | --- |
-| `web/.env.example` | dev | loaded by `docker-compose.dev.yaml` and by air; placeholder values, sets `APP_ENV=dev` |
+| `web/.env.example` | dev | loaded by `docker-compose.dev.yaml` and by air; placeholder values |
 | `web/.env.ci` | CI | copied to `web/.env` by `test.yml` before starting the prod image; throwaway values |
 | `web/.env` | prod / local prod runs | created from `.env.example`; **gitignored** |
 
@@ -53,7 +53,6 @@ Rules:
 | Variable | Default | Required | Secret | Read by | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | `PORT` | `80` | no | no | `main.go` | port the HTTP server listens on (all interfaces) |
-| `APP_ENV` | unset | no | no | `build.config.ts` | `dev` = asset watcher, source maps, no minify. Presence matters, not the value: **don't set it in prod** |
 | `DB_HOST` | — | planned | no | — | Postgres host (`db` in Compose) |
 | `DB_PORT` | — | planned | no | — | Postgres port (`5432`) |
 | `DB_NAME` | — | planned | no | — | database name |
@@ -86,7 +85,7 @@ Rules:
 | `GO_DEV_IMAGE` | dev container base (`mcr.microsoft.com/devcontainers/go`) |
 | `GO_IMAGE` | builder stage for the prod binary |
 | `RUNTIME_IMAGE` | prod base (`distroless/static-debian13:nonroot`) |
-| `BUN_IMAGE` | Bun binary source and static-asset build stage |
+| `BUN_IMAGE` | Bun binary source and static asset build stage |
 | `PLAYWRIGHT_IMAGE` | test container base |
 | `K6_IMAGE` | k6 binary source |
 | `POSTGRES_IMAGE`, `VALKEY_IMAGE` | empty until those services are added |

@@ -81,7 +81,7 @@ COPY web/test/ ./test/
 CMD ["sh", "-c", "bun run e2e & bun run load"]
 
 
-# ─────────────── Assets Build ───────────────
+# ─────────────── Static Assets Build ───────────────
 FROM bun AS static
 WORKDIR /app/web
 

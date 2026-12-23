@@ -25,7 +25,7 @@ Whatever runs the image must provide:
 | --- | --- |
 | **Port** | the app listens on plain HTTP on `PORT` (default `80`) on all interfaces |
 | **TLS** | terminated **in front of** the container: a reverse proxy, a load balancer or the platform's ingress. The app never sees HTTPS. |
-| **Config** | the variables in [configuration.md](configuration.md#-variable-reference). Never set `APP_ENV` in production. |
+| **Config** | the variables in [configuration.md](configuration.md#-variable-reference). |
 | **Secrets** | `DB_PASSWORD`, `CACHE_PASSWORD`, `CSRF_KEY`, preferably as files via `NAME_FILE` |
 | **Health** | `GET /health` → `200 ok`. Inside the container: `/usr/bin/server healthcheck` (exit 0/1). The image's `HEALTHCHECK` already uses it. |
 | **Stop signal** | `SIGTERM`; the server drains for up to 10 s. Give the platform a stop timeout above 10 s. |
@@ -38,7 +38,7 @@ Whatever runs the image must provide:
 ## 🧪 Run the prod image locally
 
 ```sh
-cp web/.env.example web/.env      # then edit: remove APP_ENV, set real-looking values
+cp web/.env.example web/.env # set real-looking values
 docker compose -f .docker/docker-compose.yaml --env-file .docker/.env up --build web
 curl -i http://localhost/health
 ```
