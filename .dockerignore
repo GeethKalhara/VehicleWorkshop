@@ -1,22 +1,23 @@
-.git
-.gitignore
-.editorconfig
-README.md
+**/.git
+**/.gitignore
+**/.editorconfig
+**/README.md
 
-.env
-.env.*
-!.env.example
+**/.env
+**/.env.*
+**/!.env.example
 
-.devcontainer/
-.docker/
-.githooks/
-.tmp/
-.var/
-.vscode/
-docs/
-node_modules/
-tmp/
-vendor/
+**/.devcontainer/
+**/.docker/
+**/.githooks/
+**/.tmp/
+**/.var/
+**/.vscode/
+**/docs/
+**/node_modules/
+**/tmp/
+**/dist/
+**/vendor/
 
-*_templ.go
-*_test.go
+**/*_templ.go
+**/*_test.go

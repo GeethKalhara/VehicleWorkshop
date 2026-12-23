@@ -11,6 +11,7 @@ golangci-lint run ./...
 
 # Web
 cd /app/web
+bun run build
 go tool templ generate
 
 unformatted="$(gofmt -l /app/web /app/core)"

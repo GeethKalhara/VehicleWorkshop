@@ -1,0 +1,18 @@
+package views
+
+templ Demo(name string) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+			<title>Demo</title>
+			<link rel="stylesheet" href={ staticFile("css/demo.css") }/>
+			<script type="module" src={ staticFile("ts/demo.ts") }></script>
+		</head>
+		<body>
+			<h1>Hello { name } from my ass here</h1>
+			<button id="cunt">Click me</button>
+		</body>
+	</html>
+}

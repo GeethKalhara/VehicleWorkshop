@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"log/slog"
 	"net"
 	"net/http"
@@ -12,10 +13,17 @@ import (
 	"time"
 	"vwork/web/app/controllers"
 	"vwork/web/app/middleware"
+	"vwork/web/views"
 )
 
-func CreateServer(port string) (*http.Server, error) {
+func CreateServer(port string, static fs.FS) (*http.Server, error) {
 	mux := http.NewServeMux()
+
+	// register static files
+	if err := views.LoadManifest(static); err != nil {
+		return nil, err
+	}
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
 
 	// register infrastructure (Databases, Cache, Filestore)
 
