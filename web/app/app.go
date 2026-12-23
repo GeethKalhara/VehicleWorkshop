@@ -31,10 +31,12 @@ func CreateServer(port string, static fs.FS) (*http.Server, error) {
 
 	// register middleware
 	logger := middleware.Logger()
+	csrfprotect := middleware.CsrfProtect()
 
 	// register controllers
 	controllers.RegisterSysController(mux, controllers.SysDeps{
-		Logger: logger,
+		Logger:      logger,
+		CsrfProtect: csrfprotect,
 	})
 
 	return &http.Server{
