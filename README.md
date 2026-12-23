@@ -65,6 +65,5 @@ vwork/
 | [Testing](docs/testing.md) | run unit, integration, e2e and load tests |
 | [CI/CD](docs/ci-cd.md) | understand branches, checks, releases and images |
 | [Contributing](docs/CONTRIBUTING.md) | open a pull request |
-| [All docs](docs/README.md) | browse everything else (infrastructure, decisions, diagrams) |
 
 Project status lives in [PROGRESS.md](PROGRESS.md), not here.

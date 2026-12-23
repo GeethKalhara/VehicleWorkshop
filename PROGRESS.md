@@ -13,6 +13,7 @@ Last updated: 2026-12-22
 - Dev containers: `web` (air + Bun watch) and `web-test` (Playwright + k6)
 - Infrastructure interfaces in `core/infrastructure/`: `Database`, `Cache`, `Filestore`, `Notifier`
 - CI/CD: verify → test → publish, images on GHCR and Docker Hub ([ci-cd.md](docs/ci-cd.md))
+- Serve built static assets from the Go server and ship them in the prod image
 
 ## 🚧 In progress
 
@@ -23,7 +24,6 @@ Last updated: 2026-12-22
 - Database implementation and the first migrations in `core/infrastructure/database/migrations/` (tool not chosen yet)
 - Postgres and Valkey services in Compose
 - Local-disk filestore implementation
-- Serve built static assets from the Go server and ship them in the prod image
 - First business modules in `core/modules/`
 - `console/` app
 

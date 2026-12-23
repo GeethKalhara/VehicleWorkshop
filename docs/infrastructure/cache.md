@@ -31,10 +31,10 @@ Write down here, once the implementation exists:
 
 | Question | Answer |
 | --- | --- |
-| `ttl` unit (seconds?) and meaning of `0` | |
-| what `Get` returns for a missing key (sentinel error vs `nil, nil`) | |
+| `ttl` unit (seconds?) and meaning of `0` | time-to-live in seconds, `0` means forever |
+| what `Get` returns for a missing key (sentinel error vs `nil, nil`) | returns a `non-nill` error |
 | how `val any` is encoded (JSON? string only?) | |
-| what `Clear` clears: only vwork's key prefix, never `FLUSHALL` on a shared server | |
+| what `Clear` clears: only vwork's key prefix, never `FLUSHALL` on a shared server | only `vwork` key prefix |
 
 **Key naming:** `vwork:<area>:<id>`, e.g. `vwork:session:<token-hash>`. The prefix keeps keys apart if the Valkey instance is ever shared.
 
