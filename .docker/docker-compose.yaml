@@ -10,6 +10,7 @@ services:
          target: prod
          args:
             GO_IMAGE: ${GO_IMAGE:? GO_IMAGE not in .env}
+            BUN_IMAGE: ${BUN_IMAGE:? BUN_IMAGE not in .env}
             RUNTIME_IMAGE: ${RUNTIME_IMAGE:? RUNTIME_IMAGE not in .env}
       restart: unless-stopped
       # depends_on:
