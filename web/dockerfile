@@ -100,6 +100,7 @@ COPY web/go.mod web/go.sum ./
 RUN go mod download
 
 COPY --exclude=test --exclude=static web/ ./
+COPY --from=static /app/web/dist/static ./dist/static
 RUN go tool templ generate \
    && CGO_ENABLED=0 go build \
       -trimpath \
